@@ -4,6 +4,7 @@ import { api } from "../api.ts";
 import { go, href } from "../router.ts";
 import { errorText, useT } from "../i18n.tsx";
 import { ErrorNote, RecipeMeta } from "../components/bits.tsx";
+import { CheckIcon, LinkOutIcon, PencilIcon, TrashIcon } from "../components/icons.tsx";
 
 /** Split instructions into steps, dropping any "1." / "2)" numbering the user typed. */
 export const toSteps = (text: string) =>
@@ -58,9 +59,9 @@ export function RecipePage({ id }: { id: number }) {
           </ul>
         )}
         <div className="actions">
-          <a className="btn" href={href.edit(recipe.id)}>{t.recipe.edit}</a>
-          <button type="button" className="btn btn-quiet" onClick={remove}>{t.recipe.delete}</button>
-          {recipe.sourceUrl && <a className="linkish" href={recipe.sourceUrl} target="_blank" rel="noreferrer">{t.recipe.source}</a>}
+          <a className="btn" href={href.edit(recipe.id)}><PencilIcon />{t.recipe.edit}</a>
+          <button type="button" className="btn btn-quiet" onClick={remove}><TrashIcon />{t.recipe.delete}</button>
+          {recipe.sourceUrl && <a className="linkish" href={recipe.sourceUrl} target="_blank" rel="noreferrer">{t.recipe.source}<LinkOutIcon /></a>}
         </div>
       </header>
 
@@ -68,16 +69,18 @@ export function RecipePage({ id }: { id: number }) {
         <section className="ingredients">
           <h2>{t.recipe.ingredients}</h2>
           {missing.length > 0 ? (
-            <p className="hint">{t.recipe.missing(missing.map((i) => i.name))}</p>
+            <p className="hint missing">{t.recipe.missing(missing.map((i) => i.name))}</p>
           ) : recipe.ingredients.length > 0 ? (
-            <p className="hint">{t.recipe.haveAll}</p>
+            <p className="hint all">{t.recipe.haveAll}</p>
           ) : null}
           <ul>
             {recipe.ingredients.map((i) => {
               const have = owned.has(i.name);
               return (
                 <li key={i.name} className={have ? "have" : i.optional ? "optional" : "need"} dir="auto">
-                  <span className="mark" role="img" aria-label={have ? t.recipe.have : i.optional ? t.recipe.optionalMark : t.recipe.need} />
+                  <span className="mark" role="img" aria-label={have ? t.recipe.have : i.optional ? t.recipe.optionalMark : t.recipe.need}>
+                    {have && <CheckIcon />}
+                  </span>
                   <span className="qty">{[i.quantity, i.unit].filter(Boolean).join(" ")}</span>
                   <span className="name">
                     {i.name}

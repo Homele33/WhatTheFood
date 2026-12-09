@@ -5,6 +5,7 @@ import { RecipesPage } from "./pages/RecipesPage.tsx";
 import { CookPage } from "./pages/CookPage.tsx";
 import { RecipePage } from "./pages/RecipePage.tsx";
 import { EditorPage } from "./pages/EditorPage.tsx";
+import { PlusIcon } from "./components/icons.tsx";
 
 export function App() {
   const route = useRoute();
@@ -24,17 +25,17 @@ export function App() {
         <nav className="mainnav" aria-label={t.nav.label}>
           <a href={href.recipes()} aria-current={section === "recipes" ? "page" : undefined}>{t.nav.recipes}</a>
           <a href={href.cook()} aria-current={section === "cook" ? "page" : undefined}>{t.nav.cook}</a>
-          <a className="nav-new" href={href.new()} aria-current={section === "new" ? "page" : undefined}>{t.nav.new}</a>
-          <button
-            type="button"
-            className="lang-switch"
-            lang={t.switchLang}
-            aria-label={t.switchLabel}
-            onClick={() => setLang(t.switchLang)}
-          >
-            {t.switchTo}
-          </button>
+          <a className="nav-new" href={href.new()} aria-current={section === "new" ? "page" : undefined}><PlusIcon />{t.nav.new}</a>
         </nav>
+        <button
+          type="button"
+          className="lang-switch"
+          lang={t.switchLang}
+          aria-label={t.switchLabel}
+          onClick={() => setLang(t.switchLang)}
+        >
+          {t.switchTo}
+        </button>
       </header>
       <main>
         {route.name === "recipes" && <RecipesPage initialQ={route.q} initialTags={route.tags} />}

@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T20:03:52.519Z",
+  "title": "Design System: WhatTheFood",
+  "extensions": {
+    "colorMeta": {
+      "pink": {
+        "role": "primary",
+        "displayName": "Fluoro Pink",
+        "canonical": "#ff3da5",
+        "oklch": "oklch(68.1% 0.242 353.1)",
+        "tonalRamp": [
+          "#1e000e",
+          "#490029",
+          "#7a0049",
+          "#ae026b",
+          "#e4168e",
+          "#ff65b0",
+          "#feadcf",
+          "#fee7f0"
+        ]
+      },
+      "pink-deep": {
+        "role": "primary",
+        "displayName": "Deep Fuchsia",
+        "canonical": "#b80e66",
+        "oklch": "oklch(51.3% 0.202 358.1)",
+        "tonalRamp": [
+          "#1f000b",
+          "#4a0025",
+          "#7b0041",
+          "#b00060",
+          "#d64182",
+          "#f374a4",
+          "#ffaec9",
+          "#ffe8ee"
+        ]
+      },
+      "pink-soft": {
+        "role": "primary",
+        "displayName": "Pink Wash",
+        "canonical": "#ffd0e8",
+        "oklch": "oklch(90.5% 0.061 346.3)",
+        "tonalRamp": [
+          "#1b0010",
+          "#39172b",
+          "#593449",
+          "#7b5368",
+          "#9e748a",
+          "#c296ad",
+          "#e8bad1",
+          "#fee7f3"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Marker Green",
+        "canonical": "#27c653",
+        "oklch": "oklch(72.5% 0.201 147.3)",
+        "tonalRamp": [
+          "#001001",
+          "#002f0b",
+          "#00511a",
+          "#007629",
+          "#069d3b",
+          "#25c552",
+          "#88e294",
+          "#daf8dc"
+        ]
+      },
+      "green-deep": {
+        "role": "secondary",
+        "displayName": "Bottle Green",
+        "canonical": "#12682c",
+        "oklch": "oklch(45.5% 0.122 148.3)",
+        "tonalRamp": [
+          "#001002",
+          "#002f0d",
+          "#00511c",
+          "#227337",
+          "#4b9559",
+          "#79b682",
+          "#acd6b1",
+          "#e5f3e6"
+        ]
+      },
+      "orange": {
+        "role": "tertiary",
+        "displayName": "Shuk Orange",
+        "canonical": "#ff7a1a",
+        "oklch": "oklch(72.4% 0.187 48.9)",
+        "tonalRamp": [
+          "#1a0400",
+          "#401700",
+          "#6b2d00",
+          "#9b4400",
+          "#cc5d01",
+          "#fe7919",
+          "#feb690",
+          "#feeadf"
+        ]
+      },
+      "orange-deep": {
+        "role": "tertiary",
+        "displayName": "Burnt Orange",
+        "canonical": "#9e3c08",
+        "oklch": "oklch(48.7% 0.142 42.2)",
+        "tonalRamp": [
+          "#1c0200",
+          "#441300",
+          "#712700",
+          "#a03e0c",
+          "#c4633b",
+          "#e18c6b",
+          "#f6b9a1",
+          "#feeae2"
+        ]
+      },
+      "orange-soft": {
+        "role": "tertiary",
+        "displayName": "Apricot Wash",
+        "canonical": "#ffdcc2",
+        "oklch": "oklch(91.7% 0.052 58.7)",
+        "tonalRamp": [
+          "#180600",
+          "#371e08",
+          "#573b25",
+          "#785a43",
+          "#9b7b63",
+          "#bf9e85",
+          "#e4c2a8",
+          "#ffeadb"
+        ]
+      },
+      "kraft": {
+        "role": "neutral",
+        "displayName": "Kraft",
+        "canonical": "#ead9bc",
+        "oklch": "oklch(89.2% 0.043 81.1)",
+        "tonalRamp": [
+          "#130900",
+          "#30230a",
+          "#4e4027",
+          "#6e5f45",
+          "#908065",
+          "#b3a387",
+          "#d8c7aa",
+          "#f6eddf"
+        ]
+      },
+      "kraft-deep": {
+        "role": "neutral",
+        "displayName": "Deep Kraft",
+        "canonical": "#dcc59f",
+        "oklch": "oklch(83.3% 0.057 80.2)",
+        "tonalRamp": [
+          "#130900",
+          "#332100",
+          "#523e1c",
+          "#725e3b",
+          "#947f5b",
+          "#b8a27d",
+          "#ddc6a0",
+          "#f5ede0"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Cardboard",
+        "canonical": "#d2ae78",
+        "oklch": "oklch(77.0% 0.082 77.2)",
+        "tonalRamp": [
+          "#140900",
+          "#342100",
+          "#593b00",
+          "#7b5b25",
+          "#9e7c47",
+          "#c29f69",
+          "#e1c49b",
+          "#f7eddf"
+        ]
+      },
+      "card-deep": {
+        "role": "neutral",
+        "displayName": "Deep Cardboard",
+        "canonical": "#bf9a62",
+        "oklch": "oklch(70.8% 0.086 77.0)",
+        "tonalRamp": [
+          "#140900",
+          "#342100",
+          "#593b00",
+          "#7c5a21",
+          "#9f7b44",
+          "#c39f68",
+          "#dec5a0",
+          "#f6ede0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Butcher Paper",
+        "canonical": "#f6ebd6",
+        "oklch": "oklch(94.3% 0.030 83.6)",
+        "tonalRamp": [
+          "#110a00",
+          "#2c2414",
+          "#4a4130",
+          "#69604e",
+          "#8b816e",
+          "#aea490",
+          "#d3c8b4",
+          "#f5eee0"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Fresh Sheet",
+        "canonical": "#fffaf0",
+        "oklch": "oklch(98.6% 0.014 84.6)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#28251d",
+          "#45423a",
+          "#656158",
+          "#868279",
+          "#a9a49b",
+          "#cdc9bf",
+          "#f1eee8"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Pencil Rule",
+        "canonical": "#c6aa7c",
+        "oklch": "oklch(75.2% 0.070 79.7)",
+        "tonalRamp": [
+          "#130900",
+          "#332100",
+          "#553d0e",
+          "#765d30",
+          "#997e51",
+          "#bca173",
+          "#dbc6a4",
+          "#f5ede2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Marker Black",
+        "canonical": "#1a1a1a",
+        "oklch": "oklch(21.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-lift": {
+        "role": "neutral",
+        "displayName": "Lifted Black",
+        "canonical": "#2d2a25",
+        "oklch": "oklch(28.6% 0.010 80.6)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272520",
+          "#45423c",
+          "#64615b",
+          "#85827c",
+          "#a8a49e",
+          "#cbc9c4",
+          "#efeeed"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Brown Ink",
+        "canonical": "#55462f",
+        "oklch": "oklch(40.3% 0.041 77.9)",
+        "tonalRamp": [
+          "#100a03",
+          "#2e2312",
+          "#4e3f29",
+          "#6e5f47",
+          "#908067",
+          "#b1a38d",
+          "#d2c8b9",
+          "#f1eee9"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#7d6c52",
+        "oklch": "oklch(54.0% 0.044 78.2)",
+        "tonalRamp": [
+          "#100a02",
+          "#2e2311",
+          "#4e3f28",
+          "#6f5e45",
+          "#908066",
+          "#b2a38d",
+          "#d2c8b8",
+          "#f2eee8"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "Slab White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "on-ink-soft": {
+        "role": "neutral",
+        "displayName": "Bar Cream",
+        "canonical": "#f3e9d6",
+        "oklch": "oklch(93.7% 0.027 83.5)",
+        "tonalRamp": [
+          "#110a01",
+          "#2b2415",
+          "#494131",
+          "#696050",
+          "#8a8170",
+          "#ada492",
+          "#d2c8b6",
+          "#f4eee2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Recipe title on the recipe page; Gveret Levin hand-lettering with Hand Digits numerals."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles (pantry heading, editor heading)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads, recipe names in the list, the wordmark (2–2.4rem band)."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Have/required count stamps; the same hand band covers step numbers, list count, facts and time tags (1.45–1.9rem)."
+      },
+      "sign": {
+        "displayName": "Sign",
+        "purpose": "Ingredient names on pantry signs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything read in bulk; 18px root. Descriptions max 60ch."
+      },
+      "step": {
+        "displayName": "Step",
+        "purpose": "Recipe method steps, max 62ch, readable at arm's length."
+      },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "Recipe names inside the results panel."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, buttons and nav links at weight 800."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Tag pills and time in recipe meta lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 0 rgb(90 60 20 / 0.18), 0 10px 22px -14px rgb(70 45 10 / 0.55)",
+        "purpose": "Paper panels at rest; secondary buttons on hover."
+      },
+      {
+        "name": "cardboard-edge",
+        "value": "drop-shadow(0 3px 3px rgb(70 45 10 / 0.45))",
+        "purpose": "filter on signs, time tags and facts so the shadow traces the cut silhouette."
+      },
+      {
+        "name": "cardboard-edge-pressed",
+        "value": "drop-shadow(0 3px 3px rgb(184 14 102 / 0.55))",
+        "purpose": "filter on a pressed (pink) pantry sign."
+      },
+      {
+        "name": "save-bar-fade",
+        "value": "::before 2.5rem linear-gradient(to top, #ead9bc, rgb(234 217 188 / 0))",
+        "purpose": "Sticky editor save bar: content dissolves into the bar instead of being sliced."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #1a1a1a; outline-offset: 3px",
+        "purpose": "Every focusable element; pink (#ff3da5) inside the top bar."
+      },
+      {
+        "name": "field-focus-ring",
+        "value": "0 0 0 3px #fffaf0, 0 0 0 6px #1a1a1a",
+        "purpose": "Double ring on focused text fields (outline removed)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for hover, press and state transitions."
+      },
+      {
+        "name": "ease-pop",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Overshoot; signs, time tags and stamps only."
+      },
+      {
+        "name": "sign-pop",
+        "value": "320ms ease-out: rotate(tilt) scale(1) -> rotate(tilt * -3) scale(1.16) at 35% -> rotate(tilt * 1.5) scale(0.97) at 70% -> rest",
+        "purpose": "Signature: a tapped pantry sign wobbles as it turns pink."
+      },
+      {
+        "name": "stamp",
+        "value": "340ms ease-pop: opacity 0, scale 1.5 -> opacity 1, scale 1",
+        "purpose": "Signature: count stamps and count badges; keyed on the value so changes re-stamp."
+      },
+      {
+        "name": "roll",
+        "value": "340ms ease-out: rotate 0 -> 200deg scale 1.2 -> 360deg scale 1",
+        "purpose": "Dice icon tumble while a random pick resolves; result lands after the roll."
+      },
+      {
+        "name": "hover",
+        "value": "150–300ms",
+        "purpose": "Background/colour 150ms; transforms 200–300ms (buttons tilt -1deg and lift 1px; signs straighten, lift 2px, scale 1.04)."
+      },
+      {
+        "name": "press",
+        "value": "60ms",
+        "purpose": "Press-down snap on buttons (translateY 1px, scale 0.97) and signs (scale 0.95)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { animation: none; transition: none }",
+        "purpose": "Disables every animation and transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "field-row",
+        "value": "520px"
+      },
+      {
+        "name": "topbar-stack",
+        "value": "640px"
+      },
+      {
+        "name": "editor-rows",
+        "value": "720px"
+      },
+      {
+        "name": "recipe-stack",
+        "value": "780px"
+      },
+      {
+        "name": "cook-stack",
+        "value": "880px"
+      }
+    ],
+    "shapes": {
+      "cuts": [
+        "polygon(2% 7%, 98% 0, 100% 92%, 3% 100%)",
+        "polygon(0 2%, 97% 8%, 99% 100%, 2% 94%)",
+        "polygon(3% 0, 100% 5%, 97% 97%, 0 100%)",
+        "polygon(1% 5%, 99% 2%, 96% 100%, 4% 95%)"
+      ],
+      "tilts": [
+        "-1.4deg",
+        "1.2deg",
+        "-0.5deg",
+        "2deg"
+      ]
+    },
+    "fonts": [
+      {
+        "name": "Hand Digits",
+        "source": "@fontsource-variable/assistant latin woff2, weight 200 800",
+        "unicodeRange": "U+0030-0039",
+        "purpose": "Digits inside every hand-lettered run."
+      },
+      {
+        "name": "Gveret Levin",
+        "source": "@fontsource/gveret-levin",
+        "purpose": "Hand-lettering for headings, signs, counts."
+      },
+      {
+        "name": "Assistant Variable",
+        "source": "@fontsource-variable/assistant",
+        "purpose": "Body and UI."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (dice slab)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Marker-black slab for the strongest action; the dice variant picks a random recipe and tumbles its icon while it resolves.",
+      "html": "<button class=\"ds-btn-primary\" dir=\"rtl\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></svg> הגרלה ממה שאפשר לבשל</button>",
+      "css": ".ds-ico { flex: none; width: 1.1em; height: 1.1em; vertical-align: -0.18em; } .ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.55rem 1.15rem; border-radius: var(--r-field, 12px); border: 2px solid var(--ink, #1a1a1a); font-family: var(--body); font-weight: 800; cursor: pointer; white-space: nowrap; transition: transform 0.2s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background 0.15s, box-shadow 0.2s; background: var(--ink, #1a1a1a); color: #fff; } .ds-btn-primary .ds-ico { width: 1.35em; height: 1.35em; transition: transform 0.25s var(--ease-out); } .ds-btn-primary:hover { background: #000; } .ds-btn-primary:hover .ds-ico { transform: rotate(-20deg); } .ds-btn-primary:hover { transform: rotate(-1deg) translateY(-1px); box-shadow: var(--lift); } .ds-btn-primary:active { transform: translateY(1px) scale(0.97); box-shadow: none; transition-duration: 0.06s; } .ds-btn-primary:focus-visible { outline: 3px solid var(--ink, #1a1a1a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Fresh-sheet button with a marker border, for secondary actions like Edit.",
+      "html": "<button class=\"ds-btn-secondary\" dir=\"rtl\">עריכה</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.55rem 1.15rem; border-radius: var(--r-field, 12px); border: 2px solid var(--ink, #1a1a1a); font-family: var(--body); font-weight: 800; cursor: pointer; white-space: nowrap; transition: transform 0.2s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background 0.15s, box-shadow 0.2s; background: var(--field, #fffaf0); color: var(--ink, #1a1a1a); } .ds-btn-secondary:hover { transform: rotate(-1deg) translateY(-1px); box-shadow: var(--lift); } .ds-btn-secondary:active { transform: translateY(1px) scale(0.97); box-shadow: none; transition-duration: 0.06s; } .ds-btn-secondary:focus-visible { outline: 3px solid var(--ink, #1a1a1a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Borderless tertiary action (Delete, Cancel, Add ingredient); washes deep kraft on hover without lifting.",
+      "html": "<button class=\"ds-btn-quiet\" dir=\"rtl\">ביטול</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.55rem 1.15rem; border-radius: var(--r-field, 12px); border: 2px solid var(--ink, #1a1a1a); font-family: var(--body); font-weight: 800; cursor: pointer; white-space: nowrap; transition: transform 0.2s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), background 0.15s, box-shadow 0.2s; border-color: transparent; background: transparent; color: var(--ink, #1a1a1a); font-weight: 600; } .ds-btn-quiet:hover { background: var(--kraft-deep, #dcc59f); transform: rotate(-1deg) translateY(-1px); } .ds-btn-quiet:active { transform: translateY(1px) scale(0.97); transition-duration: 0.06s; } .ds-btn-quiet:focus-visible { outline: 3px solid var(--ink, #1a1a1a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill toggle for tag filters with a hand-digit count; selected turns marker black.",
+      "html": "<div dir=\"rtl\" style=\"display:flex;gap:0.5rem\"><button class=\"ds-chip\" aria-pressed=\"false\">מהיר <small>4</small></button><button class=\"ds-chip\" aria-pressed=\"true\">צמחוני <small>6</small></button></div>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; border-radius: 999px; border: 2px solid var(--ink, #1a1a1a); background: transparent; color: var(--ink, #1a1a1a); font-family: var(--body); font-size: 18px; font-weight: 700; line-height: 1.3; cursor: pointer; transition: background 0.15s, color 0.15s, transform 0.2s var(--ease-out); } .ds-chip small { font-family: var(--hand); font-size: 1.05em; font-weight: 800; opacity: 0.7; } .ds-chip:hover { background: var(--kraft-deep, #dcc59f); } .ds-chip[aria-pressed=\"true\"] { background: var(--ink, #1a1a1a); color: #fff; } .ds-chip[aria-pressed=\"true\"]:hover { transform: rotate(-2deg); } .ds-chip:focus-visible { outline: 3px solid var(--ink, #1a1a1a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pantry Sign",
+      "kind": "custom",
+      "refersTo": "sign",
+      "description": "Signature: hand-lettered cut-cardboard sign per ingredient; pressing turns it fluoro pink with a check and pops it.",
+      "html": "<div class=\"ds-signs\" dir=\"rtl\"><button class=\"ds-sign\" aria-pressed=\"false\">בצל</button><button class=\"ds-sign\" aria-pressed=\"true\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4.5 12.5 4.5 4.5 10.5-11\"/></svg> עגבניות</button><button class=\"ds-sign\" aria-pressed=\"false\">שום</button><button class=\"ds-sign\" aria-pressed=\"true\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4.5 12.5 4.5 4.5 10.5-11\"/></svg> פפריקה</button></div>",
+      "css": ".ds-ico { flex: none; width: 1.1em; height: 1.1em; vertical-align: -0.18em; } .ds-signs { display: flex; flex-wrap: wrap; gap: 0.7rem 0.6rem; } .ds-sign { --tilt: -1.4deg; --cut: polygon(2% 7%, 98% 0, 100% 92%, 3% 100%); --fill: var(--card, #d2ae78); --shade: rgb(70 45 10 / 0.45); position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.9rem; padding: 0.3rem 1rem 0.4rem; font-family: var(--hand); font-weight: 800; font-size: 1.6rem; line-height: 1.1; background: transparent; color: var(--ink, #1a1a1a); border: 0; border-radius: 6px; cursor: pointer; transform: rotate(var(--tilt)); filter: drop-shadow(0 3px 3px var(--shade)); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-sign::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: var(--fill); clip-path: var(--cut); transition: background 0.15s; } .ds-sign:nth-child(4n+2) { --tilt: 1.2deg; --cut: polygon(0 2%, 97% 8%, 99% 100%, 2% 94%); } .ds-sign:nth-child(4n+3) { --tilt: -0.5deg; --cut: polygon(3% 0, 100% 5%, 97% 97%, 0 100%); } .ds-sign:nth-child(4n) { --tilt: 2deg; --cut: polygon(1% 5%, 99% 2%, 96% 100%, 4% 95%); } .ds-sign .ds-ico { width: 0.8em; height: 0.8em; } .ds-sign[aria-pressed=\"true\"] { --fill: var(--pink, #ff3da5); --shade: rgb(184 14 102 / 0.55); } .ds-sign:hover { transform: rotate(0) translateY(-2px) scale(1.04); } .ds-sign:active { transform: rotate(0) scale(0.95); transition-duration: 0.06s; } .ds-sign:focus-visible { outline: 3px solid var(--ink, #1a1a1a); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-sign, .ds-sign::before { transition: none; } }"
+    },
+    {
+      "name": "Count Stamp and Coverage Dots",
+      "kind": "custom",
+      "refersTo": "stamp-ready",
+      "description": "Signature: hand-digit have/required stamp (green cookable, orange almost) that stamps in on every count change, beside solid-have and dashed-need dots.",
+      "html": "<div class=\"ds-match\" dir=\"rtl\"><a class=\"ds-match-title\" href=\"#\">ספגטי אליו אוליו</a><span class=\"ds-stamp\" dir=\"ltr\">5/5</span><span class=\"ds-dots\"><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i></span></div><div class=\"ds-match ds-almost\" dir=\"rtl\"><a class=\"ds-match-title\" href=\"#\">מרק עגבניות</a><span class=\"ds-stamp\" dir=\"ltr\">5/7</span><span class=\"ds-dots\"><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot ds-need\"></i><i class=\"ds-dot ds-need\"></i></span></div>",
+      "css": ".ds-match { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 1rem 0; border-bottom: 2px dashed var(--line, #c6aa7c); background: var(--paper, #f6ebd6); } .ds-match > :not(.ds-stamp) { grid-column: 1; } .ds-match-title { font-family: var(--body); font-size: 1.3rem; font-weight: 800; line-height: 1.25; color: var(--ink, #1a1a1a); text-decoration: none; } .ds-match-title:hover { text-decoration: underline; text-decoration-color: var(--pink, #ff3da5); text-decoration-thickness: 3px; } .ds-match-title:focus-visible { outline: 3px solid var(--ink, #1a1a1a); outline-offset: 3px; } .ds-stamp { grid-column: 2; grid-row: 1 / span 2; align-self: start; font-family: var(--hand); font-weight: 800; font-size: 1.9rem; line-height: 1.15; white-space: nowrap; padding: 0.1rem 0.7rem 0.2rem; border-radius: 4px 10px 5px 12px / 11px 4px 10px 5px; background: var(--green, #27c653); color: var(--ink, #1a1a1a); transform: rotate(3deg); animation: ds-stamp 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both; } .ds-almost .ds-stamp { background: var(--orange, #ff7a1a); transform: rotate(-3deg); } @keyframes ds-stamp { from { opacity: 0; scale: 1.5; } to { opacity: 1; scale: 1; } } .ds-dots { display: inline-flex; gap: 4px; } .ds-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink, #1a1a1a); } .ds-dot.ds-need { background: none; border: 2px dashed var(--orange-deep, #9e3c08); } @media (prefers-reduced-motion: reduce) { .ds-stamp { animation: none; } }"
+    },
+    {
+      "name": "Buy Chip",
+      "kind": "chip",
+      "refersTo": "chip-need",
+      "description": "Non-interactive item on an almost-there recipe's buy list: apricot wash, dashed burnt-orange border.",
+      "html": "<div class=\"ds-buy\" dir=\"rtl\"><span class=\"ds-buy-label\">לקנות</span><span class=\"ds-chip-need\">בצל</span><span class=\"ds-chip-need\">ציר ירקות</span></div>",
+      "css": ".ds-buy { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-family: var(--body); } .ds-buy-label { font-weight: 800; color: var(--orange-deep, #9e3c08); font-size: 0.92rem; } .ds-chip-need { display: inline-flex; align-items: center; padding: 0.1rem 0.65rem; border-radius: 999px; background: var(--orange-soft, #ffdcc2); border: 1.5px dashed var(--orange-deep, #9e3c08); color: var(--orange-deep, #9e3c08); font-size: 0.92rem; font-weight: 700; line-height: 1.3; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Main recipe search: tall fresh-sheet field, marker border, icon on the inline-start side, double-ring focus.",
+      "html": "<label class=\"ds-search\" dir=\"rtl\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg><input type=\"search\" placeholder=\"חיפוש מתכון, מצרך או תגית…\"></label>",
+      "css": ".ds-search { position: relative; display: flex; } .ds-search .ds-ico { position: absolute; inset-inline-start: 1rem; top: 50%; translate: 0 -50%; width: 1.4rem; height: 1.4rem; color: var(--ink-soft, #55462f); pointer-events: none; } .ds-search input { width: 100%; min-height: 3.5rem; padding: 0.7rem 1.1rem; padding-inline-start: 3.1rem; font-family: var(--body); font-size: 1.2rem; font-weight: 600; color: var(--ink, #1a1a1a); border: 2.5px solid var(--ink, #1a1a1a); border-radius: var(--r-field, 12px); background: var(--field, #fffaf0); } .ds-search input::placeholder { color: #7d6c52; font-weight: 400; } .ds-search input:focus { outline: none; box-shadow: 0 0 0 3px var(--field, #fffaf0), 0 0 0 6px var(--ink, #1a1a1a); }"
+    },
+    {
+      "name": "Top Bar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Marker-black bar: hand wordmark with pink 'the', cream links, the current page as a tilted green sign, underlined language switch.",
+      "html": "<header class=\"ds-topbar\" dir=\"rtl\"><a class=\"ds-wordmark\" href=\"#\" dir=\"ltr\">What<span>the</span>Food</a><nav class=\"ds-nav\"><a href=\"#\">מתכונים</a><a href=\"#\" aria-current=\"page\">מה אפשר לבשל?</a><a href=\"#\">מתכון חדש</a></nav><button class=\"ds-lang\" lang=\"en\">English</button></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 0.7rem clamp(1rem, 4vw, 3rem); background: var(--ink, #1a1a1a); color: #fff; font-family: var(--body); } .ds-wordmark { font-family: var(--hand); font-weight: 800; font-size: 2.3rem; line-height: 1; color: #fff; text-decoration: none; } .ds-wordmark span { color: var(--pink, #ff3da5); margin-inline: 0.06em; } .ds-nav { display: flex; gap: 0.3rem; align-items: center; } .ds-nav a { color: #f3e9d6; text-decoration: none; font-weight: 800; padding: 0.45rem 0.95rem; border-radius: 4px 10px 5px 12px / 11px 4px 10px 5px; transition: background 0.2s var(--ease-out), color 0.2s, transform 0.25s var(--ease-out); } .ds-nav a:hover { background: #2d2a25; color: #fff; } .ds-nav a[aria-current=\"page\"] { background: var(--green, #27c653); color: var(--ink, #1a1a1a); transform: rotate(-2deg); } .ds-topbar :focus-visible { outline: 3px solid var(--pink, #ff3da5); outline-offset: 3px; } .ds-lang { margin-inline-start: auto; padding: 0.35rem 0.6rem; border-radius: 8px; border: 0; background: transparent; color: #f3e9d6; cursor: pointer; font: inherit; font-size: 0.92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; } .ds-lang:hover { color: #fff; background: #2d2a25; }"
+    },
+    {
+      "name": "Paper Panel with Step Numbers",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Butcher-paper reading panel lifted off kraft; method steps numbered with tilted cardboard squares in hand digits.",
+      "html": "<section class=\"ds-panel\" dir=\"rtl\"><h2>אופן ההכנה</h2><ol class=\"ds-steps\"><li>מחממים שמן זית במחבת רחבה ומטגנים את הבצל עד שהוא מזהיב.</li><li>מוסיפים שום ופפריקה, מערבבים דקה.</li><li>מוסיפים עגבניות ומבשלים 10 דקות.</li></ol></section>",
+      "css": ".ds-panel { background: var(--paper, #f6ebd6); border-radius: var(--r-panel, 16px); padding: clamp(1.1rem, 3vw, 1.9rem); box-shadow: var(--lift, 0 1px 0 rgb(90 60 20 / 0.18), 0 10px 22px -14px rgb(70 45 10 / 0.55)); color: var(--ink, #1a1a1a); font-family: var(--body); } .ds-panel h2 { font-family: var(--hand); font-weight: 800; font-size: 2.4rem; line-height: 1.05; margin: 0 0 0.3rem; } .ds-steps { list-style: none; counter-reset: step; padding: 0; margin: 1rem 0 0; max-width: 62ch; } .ds-steps li { counter-increment: step; position: relative; padding-block-end: 1.5rem; padding-inline-start: 3.6rem; font-size: 1.18rem; line-height: 1.65; } .ds-steps li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: -0.2rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-family: var(--hand); font-weight: 800; font-size: 1.8rem; line-height: 1; background: var(--card, #d2ae78); clip-path: polygon(2% 7%, 98% 0, 100% 92%, 3% 100%); transform: rotate(-3deg); } .ds-steps li:nth-child(even)::before { transform: rotate(3deg); clip-path: polygon(3% 0, 100% 5%, 97% 97%, 0 100%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shuk Stall",
+    "overview": "The kitchen is laid out like a market stall at the shuk. The ground is kraft paper, every ingredient is a hand-lettered cardboard sign propped at a slight angle, the answers sit on a sheet of butcher's paper, and every action is a slab of marker black. You walk up hungry, tap the signs for what's in the fridge, and the stall tells you what you can cook right now and the one or two things you still need to buy. The system deliberately refuses the white-card recipe grid with a single green accent: recipes are rows on paper, not tiles on white.\n\nColour is not decoration here; each bright has one job. Fluoro pink means \"in your kitchen\", marker green means \"ready to cook\", orange means \"to buy\". Everything else is the stall's own material: kraft, cardboard, paper, ink. Hand-lettering (Gveret Levin) is the sign-writer's voice and is used only where a stallholder would write with a marker: headings, ingredient signs and counts. Everything read in bulk, above all ingredients and steps that must hold up at arm's length on a kitchen counter, is set in Assistant at a generous 18px base.\n\nThe fun is in response, not in obstacles. A tapped sign pops with a wobble and turns pink; the result counts re-stamp onto the paper. Motion lives between 150 and 350ms, overshoot belongs only to signs and stamps, nothing loops, and reduced motion switches all of it off. The interface is Hebrew-first and right-to-left, built on logical properties so the English switch mirrors it without a separate layout.",
+    "keyCharacteristics": [
+      "Warm, matte, paper-and-cardboard palette with three fluorescent marker brights, each carrying one meaning.",
+      "Hand-lettered display and sign type over a plain, highly legible body face; digits always come from the body face.",
+      "Cut-cardboard signs with four irregular silhouettes and small alternating tilts.",
+      "Marker-black slabs for primary actions, the top bar and selected filters.",
+      "Depth from warm brown shadows that follow each cut edge; no grey shadows, no glass.",
+      "Short, purposeful motion: sign pop, count re-stamp, dice roll; nothing ambient."
+    ],
+    "rules": [
+      {
+        "name": "The Three Jobs Rule",
+        "body": "Pink means in your kitchen, green means ready to cook, orange means to buy. A bright may only appear where it carries its meaning (pink also serves as the stall's highlighter for wordmark, hover underline, selection and top-bar focus). Never use a bright for generic success, warning or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marker Black Slab Rule",
+        "body": "The strongest action on any surface is a marker-black slab with white text. Black is the only fill for primary buttons, the dice button, selected tag filters and the top bar; brights never become button fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign-Writer Rule",
+        "body": "Gveret Levin is used only where a stallholder would write with a marker: headings, ingredient signs, counts, stamps and the wordmark. Ingredient lists, steps, descriptions, form fields, buttons and staple signs are always Assistant.",
+        "section": "typography"
+      },
+      {
+        "name": "The Borrowed Digits Rule",
+        "body": "Gveret Levin's numerals read as Hebrew letters (7 as ד, 9 as פ), so every hand stack starts with \"Hand Digits\", an Assistant face limited to U+0030–0039. Hand contexts ask for weight 800 with font-synthesis-weight off: the letters stay Gveret's single weight and the digits come out as bold marker numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shadow Follows the Cut Rule",
+        "body": "Cardboard depth comes from a drop-shadow filter on the sign itself, never a rectangular box-shadow, so the shadow keeps the sign's torn silhouette.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Every shadow is tinted from the kraft family (rgb 70 45 10 or 90 60 20) or from the element's own colour. No grey or black ambient shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Four Cuts Rule",
+        "body": "Cardboard is always one of the four cut polygons on a clipped ::before layer, tilted a degree or two. Never a plain rectangle, never a rounded rectangle.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Dashed Means Missing Rule",
+        "body": "A solid fill is something you have; a dashed stroke is something you don't have yet. Have-dots are solid black, need-dots and need-marks are dashed burnt orange.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** give every bright one job: fluoro pink (#ff3da5) for in your kitchen, marker green (#27c653) for ready to cook, shuk orange (#ff7a1a) for to buy.",
+      "**Do** make the strongest action a marker-black slab (#1a1a1a) with white text and a 12px radius.",
+      "**Do** build cardboard from a clipped ::before fill (one of the four cut polygons) plus a drop-shadow filter on the host, cycling cut and tilt by position.",
+      "**Do** set every hand-lettered run with the \"Hand Digits\" face first in the stack, weight 800 and font-synthesis-weight off.",
+      "**Do** keep reading text large: 18px body, 1.18rem steps at 1.65 line height and max 62ch, 1.08rem ingredient lines.",
+      "**Do** divide content on paper with 2px dashed pencil rules (#c6aa7c) rather than boxes.",
+      "**Do** write layout in logical properties so Hebrew RTL and English LTR share one stylesheet.",
+      "**Do** keep motion between 150 and 350ms on ease-out (cubic-bezier(0.22, 1, 0.36, 1)), and switch off every animation and transition under prefers-reduced-motion.",
+      "**Do** key count stamps on their values so a changed count re-stamps."
+    ],
+    "donts": [
+      "**Don't** lay recipes out as a grid of white cards with one green accent; recipes are rows on a paper panel.",
+      "**Don't** set ingredient lists, steps, descriptions, form fields or buttons in Gveret Levin.",
+      "**Don't** let Gveret Levin render digits; its 7 and 9 read as Hebrew letters.",
+      "**Don't** use pink, green or orange for generic success, warning, decoration or button fills.",
+      "**Don't** draw cardboard as a plain or rounded rectangle, or shade it with a rectangular box-shadow.",
+      "**Don't** use grey or black ambient shadows; shadows are warm brown or take the element's own colour.",
+      "**Don't** use the overshoot curve (cubic-bezier(0.34, 1.56, 0.64, 1)) on anything but signs, time tags and stamps.",
+      "**Don't** loop any animation or add ambient motion.",
+      "**Don't** use a surface lighter than fresh sheet (#fffaf0); pure white appears only as text on marker black."
+    ]
+  }
+}

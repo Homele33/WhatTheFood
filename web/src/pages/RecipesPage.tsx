@@ -3,7 +3,8 @@ import type { RecipeSummary, Tag } from "../../../shared/types.ts";
 import { api, ApiError } from "../api.ts";
 import { autoDir, errorText, useT } from "../i18n.tsx";
 import { go, href, replaceHash } from "../router.ts";
-import { ErrorNote, RecipeMeta } from "../components/bits.tsx";
+import { ErrorNote, RecipeMeta, useRoll } from "../components/bits.tsx";
+import { DiceIcon, SearchIcon } from "../components/icons.tsx";
 
 export function RecipesPage({ initialQ, initialTags }: { initialQ: string; initialTags: string[] }) {
   const [q, setQ] = useState(initialQ);
@@ -12,6 +13,7 @@ export function RecipesPage({ initialQ, initialTags }: { initialQ: string; initi
   const [recipes, setRecipes] = useState<RecipeSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const t = useT();
+  const { rolling, roll } = useRoll();
 
   useEffect(() => {
     api.tags().then(setTags).catch(() => {});
@@ -36,8 +38,7 @@ export function RecipesPage({ initialQ, initialTags }: { initialQ: string; initi
 
   async function random() {
     try {
-      const { id } = await api.random({ q: q.trim(), tags: selected });
-      go(href.recipe(id));
+      await roll(() => api.random({ q: q.trim(), tags: selected }), ({ id }) => go(href.recipe(id)));
     } catch (e) {
       setError(e instanceof ApiError && e.status === 404 ? t.list.noRandom : errorText(t, e));
     }
@@ -50,17 +51,19 @@ export function RecipesPage({ initialQ, initialTags }: { initialQ: string; initi
       <div className="finder">
         <label className="search">
           <span className="visually-hidden">{t.list.search}</span>
+          <SearchIcon />
           <input
             type="search"
             placeholder={t.list.searchPlaceholder}
             dir={autoDir(q)}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            autoFocus
+            // focus the search on desktop only: on a phone it would throw the keyboard over the list
+            autoFocus={matchMedia("(pointer: fine)").matches}
           />
         </label>
-        <button type="button" className="btn btn-random" onClick={random} title={t.list.surpriseTitle}>
-          <span aria-hidden="true">🎲</span> {t.list.surprise}
+        <button type="button" className={rolling ? "btn btn-random rolling" : "btn btn-random"} onClick={random} title={t.list.surpriseTitle}>
+          <DiceIcon /> {t.list.surprise}
         </button>
       </div>
 
@@ -105,9 +108,12 @@ export function RecipesPage({ initialQ, initialTags }: { initialQ: string; initi
             {recipes.map((r) => (
               <li key={r.id}>
                 <a href={href.recipe(r.id)}>
+                  {(r.prepMin ?? 0) + (r.cookMin ?? 0) > 0 && (
+                    <span className="time-tag">{t.time((r.prepMin ?? 0) + (r.cookMin ?? 0))}</span>
+                  )}
                   <h2 dir="auto">{r.title}</h2>
                   {r.description && <p className="desc" dir="auto">{r.description}</p>}
-                  <RecipeMeta recipe={r} />
+                  <RecipeMeta recipe={{ tags: r.tags, prepMin: null, cookMin: null }} />
                 </a>
               </li>
             ))}

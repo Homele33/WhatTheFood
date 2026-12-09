@@ -3,6 +3,7 @@ import type { Ingredient, RecipeIngredient, RecipeInput, Tag } from "../../../sh
 import { api } from "../api.ts";
 import { go, href } from "../router.ts";
 import { ErrorNote } from "../components/bits.tsx";
+import { DownIcon, PlusIcon, UpIcon, XIcon } from "../components/icons.tsx";
 import { autoDir, errorText, useT } from "../i18n.tsx";
 import { parseIngredientLine } from "../parseIngredients.ts";
 
@@ -123,7 +124,7 @@ export function EditorPage({ id }: { id?: number }) {
         <div className="tag-input">
           {form.tags.map((tag) => (
             <button key={tag} type="button" className="chip" onClick={() => set("tags", form.tags.filter((x) => x !== tag))} aria-label={t.editor.removeTag(tag)}>
-              <bdi>{tag}</bdi> <span aria-hidden="true">×</span>
+              <bdi>{tag}</bdi> <XIcon />
             </button>
           ))}
           <input
@@ -181,15 +182,15 @@ export function EditorPage({ id }: { id?: number }) {
                 <span className="opt-label">{t.editor.optional}</span>
               </label>
               <span className="row-tools">
-                <button type="button" className="icon" onClick={() => moveRow(i, -1)} aria-label={t.editor.moveUp} disabled={i === 0}>↑</button>
-                <button type="button" className="icon" onClick={() => moveRow(i, 1)} aria-label={t.editor.moveDown} disabled={i === form.ingredients.length - 1}>↓</button>
-                <button type="button" className="icon" onClick={() => removeRow(i)} aria-label={t.editor.remove}>×</button>
+                <button type="button" className="icon" onClick={() => moveRow(i, -1)} aria-label={t.editor.moveUp} disabled={i === 0}><UpIcon /></button>
+                <button type="button" className="icon" onClick={() => moveRow(i, 1)} aria-label={t.editor.moveDown} disabled={i === form.ingredients.length - 1}><DownIcon /></button>
+                <button type="button" className="icon" onClick={() => removeRow(i)} aria-label={t.editor.remove}><XIcon /></button>
               </span>
             </div>
           ))}
         </div>
         <div className="row-actions">
-          <button type="button" className="btn btn-quiet" onClick={() => set("ingredients", [...form.ingredients, blankRow()])}>{t.editor.addIngredient}</button>
+          <button type="button" className="btn btn-quiet" onClick={() => set("ingredients", [...form.ingredients, blankRow()])}><PlusIcon />{t.editor.addIngredient}</button>
           <button type="button" className="btn btn-quiet" onClick={() => setPaste(paste === null ? "" : null)} aria-expanded={paste !== null}>
             {t.editor.paste}
           </button>

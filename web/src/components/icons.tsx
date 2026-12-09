@@ -1,0 +1,45 @@
+import type { ReactNode, SVGProps } from "react";
+
+/** One stroke family for the whole app: 24px grid, 2px round strokes, currentColor. */
+function Icon({ children, ...props }: SVGProps<SVGSVGElement> & { children: ReactNode }) {
+  return (
+    <svg
+      className="ico"
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const DiceIcon = () => (
+  <Icon className="ico ico-dice">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+    <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+    <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+    <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+    <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none" />
+  </Icon>
+);
+export const PlusIcon = () => <Icon><path d="M12 5v14M5 12h14" /></Icon>;
+export const SearchIcon = () => <Icon><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></Icon>;
+export const CheckIcon = () => <Icon><path d="m4.5 12.5 4.5 4.5 10.5-11" /></Icon>;
+export const CopyIcon = () => <Icon><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></Icon>;
+export const UpIcon = () => <Icon><path d="M12 19V5M6 11l6-6 6 6" /></Icon>;
+export const DownIcon = () => <Icon><path d="M12 5v14M6 13l6 6 6-6" /></Icon>;
+export const XIcon = () => <Icon><path d="M6 6l12 12M18 6 6 18" /></Icon>;
+export const PencilIcon = () => <Icon><path d="M4 20h4L19 9l-4-4L4 16v4Z" /><path d="m13.5 6.5 4 4" /></Icon>;
+export const TrashIcon = () => <Icon><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" /></Icon>;
+export const LinkOutIcon = () => <Icon><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></Icon>;
+export const ArrowDownIcon = () => <Icon><path d="M12 4v15M6 13l6 6 6-6" /></Icon>;

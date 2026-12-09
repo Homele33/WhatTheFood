@@ -3,7 +3,8 @@ import type { Ingredient, MatchResponse, MatchResult } from "../../../shared/typ
 import { api, ApiError } from "../api.ts";
 import { autoDir, errorText, useT } from "../i18n.tsx";
 import { go, href } from "../router.ts";
-import { CoverageDots, ErrorNote, RecipeMeta } from "../components/bits.tsx";
+import { CoverageDots, ErrorNote, RecipeMeta, useRoll } from "../components/bits.tsx";
+import { ArrowDownIcon, CheckIcon, CopyIcon, DiceIcon } from "../components/icons.tsx";
 
 const MAX_MISSING_KEY = "wtf.maxMissing";
 
@@ -16,6 +17,8 @@ export function CookPage() {
   const [maxMissing, setMaxMissing] = useState(() => Number(localStorage.getItem(MAX_MISSING_KEY) ?? 2));
   const [result, setResult] = useState<MatchResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [popId, setPopId] = useState<number | null>(null);
+  const { rolling, roll } = useRoll();
 
   useEffect(() => {
     Promise.all([api.ingredients(), api.pantry()])
@@ -55,6 +58,7 @@ export function CookPage() {
   }
 
   function onChip(ing: Ingredient) {
+    setPopId(ing.id);
     if (editStaples) return void toggleStaple(ing);
     const next = new Set(pantry);
     next.has(ing.id) ? next.delete(ing.id) : next.add(ing.id);
@@ -63,7 +67,7 @@ export function CookPage() {
 
   async function randomCookable() {
     try {
-      go(href.recipe((await api.random({ cookable: true })).id));
+      await roll(() => api.random({ cookable: true }), ({ id }) => go(href.recipe(id)));
     } catch (e) {
       setError(e instanceof ApiError && e.status === 404 ? t.cook.nothingCookable : errorText(t, e));
     }
@@ -100,12 +104,23 @@ export function CookPage() {
 
         <ErrorNote error={error} />
 
-        <div className={editStaples ? "chips editing" : "chips"} role="group" aria-label={t.cook.ingredients}>
-          {regular.map((i) => (
-            <button key={i.id} type="button" className="chip ing" aria-pressed={!editStaples && pantry.has(i.id)} onClick={() => onChip(i)}>
-              <bdi>{i.name}</bdi>
-            </button>
-          ))}
+        <div className={editStaples ? "signs editing" : "signs"} role="group" aria-label={t.cook.ingredients}>
+          {regular.map((i) => {
+            const on = !editStaples && pantry.has(i.id);
+            return (
+              <button
+                key={i.id}
+                type="button"
+                className={popId === i.id ? "sign pop" : "sign"}
+                aria-pressed={on}
+                onClick={() => onChip(i)}
+                onAnimationEnd={() => setPopId(null)}
+              >
+                {on && <CheckIcon />}
+                <bdi>{i.name}</bdi>
+              </button>
+            );
+          })}
           {ingredients && regular.length === 0 && <p className="hint">{f ? t.cook.noSuchIngredient : t.cook.addRecipeFirst}</p>}
         </div>
 
@@ -117,28 +132,44 @@ export function CookPage() {
             </button>
           </div>
           <p className="hint">{t.cook.staplesHint}</p>
-          <div className={editStaples ? "chips editing" : "chips"}>
+          <div className={editStaples ? "signs editing" : "signs"}>
             {staples.map((i) => (
-              <button key={i.id} type="button" className="chip staple" disabled={!editStaples} onClick={() => onChip(i)}>
+              <button
+                key={i.id}
+                type="button"
+                className={popId === i.id ? "sign staple pop" : "sign staple"}
+                disabled={!editStaples}
+                onClick={() => onChip(i)}
+                onAnimationEnd={() => setPopId(null)}
+              >
                 <bdi>{i.name}</bdi>
               </button>
             ))}
           </div>
         </div>
+
+        {result && (
+          <a className="jump" href="#results" onClick={(e) => { e.preventDefault(); document.getElementById("results")?.scrollIntoView({ behavior: "smooth" }); }}>
+            {/* keyed on the counts, so a tap re-stamps them even with the results off-screen */}
+            {t.cook.cookNow} <b key={`n${result.cookNow.length}`}>{result.cookNow.length}</b>
+            {maxMissing > 0 && <>{t.cook.almost} <b key={`a${result.almost.length}`} className="almost">{result.almost.length}</b></>}
+            <ArrowDownIcon />
+          </a>
+        )}
       </div>
 
-      <div className="results" aria-live="polite">
+      <div className="results" id="results" aria-live="polite">
         <div className="results-head">
           <label className="slider">
             <span>{t.cook.slider(maxMissing)}</span>
             <input type="range" min={0} max={5} value={maxMissing} onChange={(e) => setMaxMissing(Number(e.target.value))} />
           </label>
-          <button type="button" className="btn btn-random" onClick={randomCookable}>
-            <span aria-hidden="true">🎲</span> {t.cook.pickCookable}
+          <button type="button" className={rolling ? "btn btn-random rolling" : "btn btn-random"} onClick={randomCookable}>
+            <DiceIcon /> {t.cook.pickCookable}
           </button>
         </div>
 
-        <h2 className="group-title">{t.cook.cookNow} <small>{result?.cookNow.length ?? 0}</small></h2>
+        <h2 className="group-title ready">{t.cook.cookNow} <small>{result?.cookNow.length ?? 0}</small></h2>
         {result && result.cookNow.length === 0 && <p className="hint">{t.cook.cookNowEmpty}</p>}
         <ul className="matches">
           {result?.cookNow.map((m) => <MatchCard key={m.recipe.id} m={m} />)}
@@ -146,7 +177,7 @@ export function CookPage() {
 
         {maxMissing > 0 && (
           <>
-            <h2 className="group-title">{t.cook.almost} <small>{result?.almost.length ?? 0}</small></h2>
+            <h2 className="group-title almost">{t.cook.almost} <small>{result?.almost.length ?? 0}</small></h2>
             {result && result.almost.length === 0 && <p className="hint">{t.cook.almostEmpty(maxMissing)}</p>}
             <ul className="matches">
               {result?.almost.map((m) => <MatchCard key={m.recipe.id} m={m} />)}
@@ -169,16 +200,15 @@ function MatchCard({ m }: { m: MatchResult }) {
   return (
     <li className={m.missing.length ? "match almost" : "match ready"}>
       <a className="match-title" href={href.recipe(m.recipe.id)} dir="auto">{m.recipe.title}</a>
-      <div className="match-row">
-        <CoverageDots have={m.have} required={m.required} />
-        <span className="hint" dir="ltr">{m.have}/{m.required}</span>
-      </div>
+      {/* keyed on the count, so it re-stamps whenever the pantry changes it */}
+      <span key={`${m.have}/${m.required}`} className="stamp" dir="ltr" aria-hidden="true">{m.have}/{m.required}</span>
+      <CoverageDots have={m.have} required={m.required} />
       {m.missing.length > 0 && (
         <div className="buy">
           <span className="buy-label">{t.cook.buy}</span>
           {m.missing.map((name) => <span key={name} className="chip need" dir="auto">{name}</span>)}
           {navigator.clipboard && (
-            <button type="button" className="linkish" onClick={copy}>{copied ? t.cook.copied : t.cook.copyList}</button>
+            <button type="button" className="linkish" onClick={copy}>{copied ? <CheckIcon /> : <CopyIcon />}{copied ? t.cook.copied : t.cook.copyList}</button>
           )}
         </div>
       )}
