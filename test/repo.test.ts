@@ -1,0 +1,74 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { openDb } from "../server/db.ts";
+import * as repo from "../server/repo.ts";
+import { SAMPLE_RECIPES } from "../server/seed-data.ts";
+
+function seeded() {
+  const db = openDb(":memory:");
+  for (const r of SAMPLE_RECIPES) repo.saveRecipe(db, r);
+  return db;
+}
+const idOf = (db: ReturnType<typeof seeded>, name: string) => repo.listIngredients(db).find((i) => i.name === name)!.id;
+
+test("search matches title words, ingredients and word prefixes", () => {
+  const db = seeded();
+  assert.deepEqual(repo.listRecipes(db, { q: "מרק" }).map((r) => r.title), ["מרק עגבניות"]);
+  assert.ok(repo.listRecipes(db, { q: "חומ" }).some((r) => r.title === "קארי חומוס"));
+  assert.ok(repo.listRecipes(db, { q: "פטה" }).length >= 1);
+  // Title matches rank above matches elsewhere in the recipe.
+  assert.equal(repo.listRecipes(db, { q: "עגבניות" })[0].title, "מרק עגבניות");
+});
+
+test("tag filter requires every selected tag", () => {
+  const db = seeded();
+  const titles = repo.listRecipes(db, { tags: ["ארוחת בוקר", "מהיר"] }).map((r) => r.title);
+  assert.deepEqual(titles, ["חביתה"]);
+});
+
+test("staples count as owned; matching uses the pantry", () => {
+  const db = seeded();
+  repo.setPantry(db, [idOf(db, "ביצים"), idOf(db, "חמאה")]);
+  const res = repo.match(db, 2);
+  assert.deepEqual(res.cookNow.map((r) => r.recipe.title), ["חביתה"]);
+  assert.ok(res.almost.every((r) => r.missing.length >= 1 && r.missing.length <= 2));
+});
+
+test("editing a recipe replaces its ingredients and prunes unused ones", () => {
+  const db = seeded();
+  const id = repo.listRecipes(db, { q: "חביתה" })[0].id;
+  const r = repo.getRecipe(db, id);
+  repo.saveRecipe(db, { ...r, ingredients: r.ingredients.filter((i) => i.name !== "עירית") }, id);
+  assert.ok(!repo.listIngredients(db).some((i) => i.name === "עירית"));
+  assert.equal(repo.getRecipe(db, id).ingredients.length, r.ingredients.length - 1);
+});
+
+test("English search still works", () => {
+  const db = openDb(":memory:");
+  repo.saveRecipe(db, {
+    title: "Tomato soup", description: "", instructions: "Roast the tomatoes", servings: null, prepMin: null, cookMin: null,
+    sourceUrl: "", tags: ["Soup"], ingredients: [{ name: "Tomatoes", quantity: "1", unit: "kg", note: "", optional: false }],
+  });
+  assert.equal(repo.listRecipes(db, { q: "TOMATO" }).length, 1);
+  assert.equal(repo.listRecipes(db, { q: "roast soup" }).length, 1);
+});
+
+test("search finds Hebrew words even with attached prefixes, ignoring vowel points", () => {
+  const db = openDb(":memory:");
+  repo.saveRecipe(db, {
+    title: "חביתה", description: "", instructions: "מערבבים והביצים מוכנות", servings: null, prepMin: null, cookMin: null,
+    sourceUrl: "", tags: ["בוקר"], ingredients: [{ name: "ביצים", quantity: "3", unit: "", note: "", optional: false }],
+  });
+  assert.equal(repo.listRecipes(db, { q: "ביצים" }).length, 1);
+  assert.equal(repo.listRecipes(db, { q: "חֲבִיתָה" }).length, 1);
+  assert.equal(repo.listRecipes(db, { q: "בוקר ביצ" }).length, 1);
+  assert.equal(repo.listRecipes(db, { q: "50%" }).length, 0);
+});
+
+test("delete removes the recipe from search", () => {
+  const db = seeded();
+  const id = repo.listRecipes(db, { q: "שקשוקה" })[0].id;
+  repo.deleteRecipe(db, id);
+  assert.equal(repo.listRecipes(db, { q: "שקשוקה" }).length, 0);
+  assert.throws(() => repo.getRecipe(db, id), repo.NotFound);
+});

@@ -1,0 +1,57 @@
+import { useEffect, useState } from "react";
+
+export type Route =
+  | { name: "recipes"; q: string; tags: string[] }
+  | { name: "cook" }
+  | { name: "recipe"; id: number }
+  | { name: "edit"; id: number }
+  | { name: "new" }
+  | { name: "notFound" };
+
+export function parseHash(hash: string): Route {
+  const [path, query = ""] = hash.replace(/^#/, "").split("?");
+  const parts = path.split("/").filter(Boolean);
+  const params = new URLSearchParams(query);
+  if (parts.length === 0) {
+    return { name: "recipes", q: params.get("q") ?? "", tags: (params.get("tags") ?? "").split(",").filter(Boolean) };
+  }
+  if (parts[0] === "cook" && parts.length === 1) return { name: "cook" };
+  if (parts[0] === "new" && parts.length === 1) return { name: "new" };
+  if (parts[0] === "recipe" && /^\d+$/.test(parts[1] ?? "")) {
+    const id = Number(parts[1]);
+    if (parts.length === 2) return { name: "recipe", id };
+    if (parts.length === 3 && parts[2] === "edit") return { name: "edit", id };
+  }
+  return { name: "notFound" };
+}
+
+export function useRoute(): Route {
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(location.hash);
+    addEventListener("hashchange", onChange);
+    return () => removeEventListener("hashchange", onChange);
+  }, []);
+  return parseHash(hash);
+}
+
+export const go = (hash: string) => {
+  location.hash = hash;
+};
+
+/** Update the URL without adding a history entry or re-rendering the route. */
+export const replaceHash = (hash: string) => history.replaceState(null, "", hash || "#/");
+
+export const href = {
+  recipes: (q = "", tags: string[] = []) => {
+    const p = new URLSearchParams();
+    if (q) p.set("q", q);
+    if (tags.length) p.set("tags", tags.join(","));
+    const s = p.toString().replace(/%2C/g, ",");
+    return s ? `#/?${s}` : "#/";
+  },
+  cook: () => "#/cook",
+  recipe: (id: number) => `#/recipe/${id}`,
+  edit: (id: number) => `#/recipe/${id}/edit`,
+  new: () => "#/new",
+};
