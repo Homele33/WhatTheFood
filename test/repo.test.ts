@@ -136,3 +136,23 @@ test("shopping list: add, buy into the pantry, clear", () => {
   repo.deleteRecipe(db, shakshuka);
   assert.equal(repo.listShopping(db).find((i) => i.name === "פטה")!.recipeId, null);
 });
+
+test("photos: stored apart, versioned, checked, and deleted with the recipe", () => {
+  const db = seeded();
+  const id = repo.listRecipes(db, { q: "שקשוקה" })[0].id;
+  assert.equal(repo.getRecipe(db, id).photoVersion, null);
+
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  repo.setPhoto(db, id, jpeg);
+  const v1 = repo.getRecipe(db, id).photoVersion;
+  assert.ok(v1);
+  assert.equal(repo.listRecipes(db, { q: "שקשוקה" })[0].photoVersion, v1);
+  assert.deepEqual(repo.getPhoto(db, id), { mime: "image/jpeg", data: jpeg });
+
+  assert.throws(() => repo.setPhoto(db, id, new TextEncoder().encode("<svg onload=alert(1)>")), repo.BadInput);
+  assert.throws(() => repo.setPhoto(db, 9999, jpeg), repo.NotFound);
+
+  repo.deleteRecipe(db, id);
+  assert.throws(() => repo.getPhoto(db, id), repo.NotFound);
+  assert.equal((db.prepare("SELECT count(*) AS n FROM recipe_photos").get() as { n: number }).n, 0);
+});

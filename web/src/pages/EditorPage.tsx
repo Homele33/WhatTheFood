@@ -3,15 +3,23 @@ import type { Ingredient, RecipeIngredient, RecipeInput, Tag } from "../../../sh
 import { api } from "../api.ts";
 import { go, href } from "../router.ts";
 import { ErrorNote } from "../components/bits.tsx";
-import { DownIcon, PlusIcon, UpIcon, XIcon } from "../components/icons.tsx";
+import { CameraIcon, DownIcon, PlusIcon, TrashIcon, UpIcon, XIcon } from "../components/icons.tsx";
 import { autoDir, errorText, useT } from "../i18n.tsx";
 import { parseIngredientLine } from "../parseIngredients.ts";
+import { photoUrl, shrinkPhoto } from "../photo.ts";
 
 const blankRow = (): RecipeIngredient => ({ name: "", quantity: "", unit: "", note: "", optional: false });
 const blank = (): RecipeInput => ({
   title: "", description: "", instructions: "", servings: null, prepMin: null, cookMin: null,
   sourceUrl: "", tags: [], ingredients: [blankRow(), blankRow(), blankRow()],
 });
+
+/** The photo slot: the saved one, a new one waiting for Save, or one to remove on Save. */
+type PhotoState =
+  | { kind: "none" }
+  | { kind: "saved"; version: string }
+  | { kind: "new"; blob: Blob; preview: string }
+  | { kind: "remove" };
 
 const numOrNull = (v: string) => (v === "" ? null : Math.max(0, Math.round(Number(v))));
 
@@ -24,13 +32,38 @@ export function EditorPage({ id }: { id?: number }) {
   const [paste, setPaste] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [photo, setPhotoState] = useState<PhotoState>({ kind: "none" });
+  const [shrinking, setShrinking] = useState(false);
+
+  const setPhoto = (next: PhotoState) =>
+    setPhotoState((prev) => {
+      if (prev.kind === "new") URL.revokeObjectURL(prev.preview);
+      return next;
+    });
+
+  async function pickPhoto(file: File | undefined) {
+    if (!file) return;
+    setShrinking(true);
+    try {
+      const blob = await shrinkPhoto(file);
+      setPhoto({ kind: "new", blob, preview: URL.createObjectURL(blob) });
+      setError(null);
+    } catch {
+      setError(t.errors.photo_unreadable);
+    } finally {
+      setShrinking(false);
+    }
+  }
 
   useEffect(() => {
     api.ingredients().then(setAllIngredients).catch(() => {});
     api.tags().then(setAllTags).catch(() => {});
     if (id) {
       api.recipe(id)
-        .then(({ id: _i, createdAt: _c, updatedAt: _u, ...r }) => setForm({ ...r, ingredients: [...r.ingredients, blankRow()] }))
+        .then(({ id: _i, createdAt: _c, updatedAt: _u, photoVersion, ...r }) => {
+          setForm({ ...r, ingredients: [...r.ingredients, blankRow()] });
+          if (photoVersion) setPhotoState({ kind: "saved", version: photoVersion });
+        })
         .catch((e) => setError(errorText(t, e)));
     }
   }, [id]);
@@ -83,6 +116,8 @@ export function EditorPage({ id }: { id?: number }) {
     setSaving(true);
     try {
       const saved = id ? await api.updateRecipe(id, payload) : await api.createRecipe(payload);
+      if (photo.kind === "new") await api.putPhoto(saved.id, photo.blob);
+      else if (photo.kind === "remove" && saved.photoVersion) await api.deletePhoto(saved.id);
       go(href.recipe(saved.id));
     } catch (err) {
       setError(errorText(t, err));
@@ -103,6 +138,41 @@ export function EditorPage({ id }: { id?: number }) {
         <span>{t.editor.description}</span>
         <input value={form.description} onChange={(e) => set("description", e.target.value)} placeholder={t.editor.descriptionPh} dir={autoDir(form.description)} />
       </label>
+
+      <div className="field photo-field">
+        <span>{t.editor.photo}</span>
+        <div className="photo-slot">
+          {(photo.kind === "saved" || photo.kind === "new") && (
+            <img
+              className="snapshot"
+              src={photo.kind === "new" ? photo.preview : photoUrl(id!, photo.version)}
+              alt={t.editor.photoAlt(form.title)}
+            />
+          )}
+          <div className="photo-tools">
+            <label className={shrinking ? "btn disabled" : "btn"}>
+              <CameraIcon />
+              {shrinking ? t.editor.photoWorking : photo.kind === "saved" || photo.kind === "new" ? t.editor.photoReplace : t.editor.photoAdd}
+              <input
+                type="file"
+                accept="image/*"
+                className="visually-hidden"
+                disabled={shrinking}
+                onChange={(e) => {
+                  void pickPhoto(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            {(photo.kind === "saved" || photo.kind === "new") && (
+              <button type="button" className="btn btn-quiet" onClick={() => setPhoto(id ? { kind: "remove" } : { kind: "none" })}>
+                <TrashIcon />{t.editor.photoRemove}
+              </button>
+            )}
+            <p className="hint">{t.editor.photoHint}</p>
+          </div>
+        </div>
+      </div>
 
       <div className="field-row">
         <label className="field">
@@ -217,7 +287,7 @@ export function EditorPage({ id }: { id?: number }) {
       </label>
 
       <div className="actions sticky-actions">
-        <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? t.editor.saving : id ? t.editor.saveChanges : t.editor.save}</button>
+        <button type="submit" className="btn btn-primary" disabled={saving || shrinking}>{saving ? t.editor.saving : id ? t.editor.saveChanges : t.editor.save}</button>
         <a className="btn btn-quiet" href={id ? href.recipe(id) : href.recipes()}>{t.editor.cancel}</a>
       </div>
     </form>

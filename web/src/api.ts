@@ -3,7 +3,7 @@ import type { Ingredient, MatchResponse, Recipe, RecipeInput, RecipeSummary, Sho
 async function req<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
   const res = await fetch(`/api${path}`, {
     ...init,
-    headers: init?.json !== undefined ? { "content-type": "application/json" } : undefined,
+    headers: init?.json !== undefined ? { "content-type": "application/json" } : init?.headers,
     body: init?.json !== undefined ? JSON.stringify(init.json) : init?.body,
   });
   if (!res.ok) {
@@ -46,6 +46,9 @@ export const api = {
   createRecipe: (r: RecipeInput) => req<Recipe>("/recipes", { method: "POST", json: r }),
   updateRecipe: (id: number, r: RecipeInput) => req<Recipe>(`/recipes/${id}`, { method: "PUT", json: r }),
   deleteRecipe: (id: number) => req<void>(`/recipes/${id}`, { method: "DELETE" }),
+  putPhoto: (id: number, photo: Blob) =>
+    req<Recipe>(`/recipes/${id}/photo`, { method: "PUT", body: photo, headers: { "content-type": photo.type || "image/jpeg" } }),
+  deletePhoto: (id: number) => req<Recipe>(`/recipes/${id}/photo`, { method: "DELETE" }),
   ingredients: () => req<Ingredient[]>("/ingredients"),
   updateIngredient: (id: number, patch: { name?: string; isStaple?: boolean }) =>
     req<Ingredient[]>(`/ingredients/${id}`, { method: "PATCH", json: patch }),

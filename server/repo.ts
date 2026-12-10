@@ -134,6 +134,7 @@ export function getRecipe(db: DatabaseSync, id: number): Recipe {
   const tags = (db
     .prepare("SELECT t.name FROM recipe_tags rt JOIN tags t ON t.id = rt.tag_id WHERE rt.recipe_id = ? ORDER BY t.name")
     .all(id) as Row[]).map((x) => x.name as string);
+  const photo = db.prepare("SELECT updated_at FROM recipe_photos WHERE recipe_id = ?").get(id) as Row | undefined;
   return {
     id: Number(r.id),
     title: r.title,
@@ -145,6 +146,7 @@ export function getRecipe(db: DatabaseSync, id: number): Recipe {
     sourceUrl: r.source_url,
     tags,
     ingredients,
+    photoVersion: photo?.updated_at ?? null,
     createdAt: r.created_at,
     updatedAt: r.updated_at,
   };
@@ -176,7 +178,8 @@ function summaries(db: DatabaseSync, ids?: number[]): RecipeSummary[] {
   const rows = db
     .prepare(`SELECT r.id, r.title, r.description, r.prep_min, r.cook_min,
                 (SELECT group_concat(t.name, char(31)) FROM recipe_tags rt JOIN tags t ON t.id = rt.tag_id WHERE rt.recipe_id = r.id) AS tags,
-                (SELECT count(*) FROM recipe_ingredients WHERE recipe_id = r.id) AS ic
+                (SELECT count(*) FROM recipe_ingredients WHERE recipe_id = r.id) AS ic,
+                (SELECT updated_at FROM recipe_photos WHERE recipe_id = r.id) AS pv
               FROM recipes r
               ${ids ? "WHERE r.id IN (SELECT value FROM json_each(?))" : ""}
               ORDER BY r.title COLLATE NOCASE`)
@@ -189,6 +192,7 @@ function summaries(db: DatabaseSync, ids?: number[]): RecipeSummary[] {
     cookMin: r.cook_min,
     tags: r.tags ? (r.tags as string).split("\x1f").sort() : [],
     ingredientCount: Number(r.ic),
+    photoVersion: r.pv ?? null,
   }));
   if (!ids) return list;
   const byId = new Map(list.map((s) => [s.id, s]));
@@ -379,4 +383,33 @@ export function deleteShopping(db: DatabaseSync, id: number) {
 
 export function clearBought(db: DatabaseSync) {
   db.exec("DELETE FROM shopping_items WHERE checked = 1");
+}
+
+// ---------- Photos ----------
+
+/** Trust the bytes, not the header: a JPEG starts FF D8 FF, a WebP is RIFF....WEBP. */
+function sniffImage(data: Uint8Array): string | null {
+  if (data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) return "image/jpeg";
+  const ascii = (from: number, to: number) => String.fromCharCode(...data.subarray(from, to));
+  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return "image/webp";
+  return null;
+}
+
+export function getPhoto(db: DatabaseSync, recipeId: number): { mime: string; data: Uint8Array } {
+  const row = db.prepare("SELECT mime, data FROM recipe_photos WHERE recipe_id = ?").get(recipeId) as Row | undefined;
+  if (!row) throw new NotFound();
+  return { mime: row.mime, data: row.data };
+}
+
+export function setPhoto(db: DatabaseSync, recipeId: number, data: Uint8Array) {
+  const mime = sniffImage(data);
+  if (!mime) throw new BadInput("bad_photo");
+  if (!db.prepare("SELECT 1 FROM recipes WHERE id = ?").get(recipeId)) throw new NotFound();
+  db.prepare(`INSERT INTO recipe_photos (recipe_id, mime, data) VALUES (?, ?, ?)
+              ON CONFLICT(recipe_id) DO UPDATE SET mime = excluded.mime, data = excluded.data,
+                updated_at = strftime('%Y%m%d%H%M%f', 'now')`).run(recipeId, mime, data);
+}
+
+export function deletePhoto(db: DatabaseSync, recipeId: number) {
+  db.prepare("DELETE FROM recipe_photos WHERE recipe_id = ?").run(recipeId);
 }

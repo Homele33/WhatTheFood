@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import type { DatabaseSync } from "node:sqlite";
 import type { RecipeInput } from "../shared/types.ts";
 import * as repo from "./repo.ts";
@@ -52,6 +53,32 @@ export function createApi(db: DatabaseSync) {
   api.delete("/recipes/:id", (c) => {
     repo.deleteRecipe(db, idParam(c.req.param("id")));
     return c.body(null, 204);
+  });
+
+  // Photos are shrunk in the browser to a few hundred KB; this only stops accidents.
+  const MAX_PHOTO = 4 * 1024 * 1024;
+
+  api.get("/recipes/:id/photo", (c) => {
+    const { mime, data } = repo.getPhoto(db, idParam(c.req.param("id")));
+    // A ?v= URL names one version of the photo, so it can be cached for good.
+    const cache = c.req.query("v") ? "public, max-age=31536000, immutable" : "no-cache";
+    return c.body(data as Uint8Array<ArrayBuffer>, 200, { "content-type": mime, "cache-control": cache });
+  });
+
+  api.put(
+    "/recipes/:id/photo",
+    bodyLimit({ maxSize: MAX_PHOTO, onError: () => { throw new repo.BadInput("photo_too_big"); } }),
+    async (c) => {
+      const id = idParam(c.req.param("id"));
+      repo.setPhoto(db, id, new Uint8Array(await c.req.arrayBuffer()));
+      return c.json(repo.getRecipe(db, id));
+    },
+  );
+
+  api.delete("/recipes/:id/photo", (c) => {
+    const id = idParam(c.req.param("id"));
+    repo.deletePhoto(db, id);
+    return c.json(repo.getRecipe(db, id));
   });
 
   api.get("/ingredients", (c) => c.json(repo.listIngredients(db)));

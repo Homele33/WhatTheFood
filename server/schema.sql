@@ -48,6 +48,14 @@ CREATE TABLE IF NOT EXISTS pantry (
   ingredient_id  INTEGER PRIMARY KEY REFERENCES ingredients(id) ON DELETE CASCADE
 );
 
+-- Kept apart from recipes so listing recipes never reads image bytes.
+CREATE TABLE IF NOT EXISTS recipe_photos (
+  recipe_id   INTEGER PRIMARY KEY REFERENCES recipes(id) ON DELETE CASCADE,
+  mime        TEXT NOT NULL,
+  data        BLOB NOT NULL,
+  updated_at  TEXT NOT NULL DEFAULT (strftime('%Y%m%d%H%M%f', 'now'))
+);
+
 -- The shopping list is kept by name, not ingredient id: it may hold things no recipe uses
 -- ("נייר טואלט"), and cleaning up unused ingredients must not take items off it.
 CREATE TABLE IF NOT EXISTS shopping_items (

@@ -4,6 +4,7 @@ import { api, ApiError } from "../api.ts";
 import { autoDir, errorText, useT } from "../i18n.tsx";
 import { go, href, replaceHash } from "../router.ts";
 import { ErrorNote, RecipeMeta, useRoll } from "../components/bits.tsx";
+import { photoUrl } from "../photo.ts";
 import { DiceIcon, SearchIcon } from "../components/icons.tsx";
 
 export function RecipesPage({ initialQ, initialTags }: { initialQ: string; initialTags: string[] }) {
@@ -107,7 +108,8 @@ export function RecipesPage({ initialQ, initialTags }: { initialQ: string; initi
           <ul className="recipe-list">
             {recipes.map((r) => (
               <li key={r.id}>
-                <a href={href.recipe(r.id)}>
+                <a href={href.recipe(r.id)} className={r.photoVersion ? "has-photo" : undefined}>
+                  {r.photoVersion && <img className="thumb" src={photoUrl(r.id, r.photoVersion)} alt="" loading="lazy" />}
                   {(r.prepMin ?? 0) + (r.cookMin ?? 0) > 0 && (
                     <span className="time-tag">{t.time((r.prepMin ?? 0) + (r.cookMin ?? 0))}</span>
                   )}

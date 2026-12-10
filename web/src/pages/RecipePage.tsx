@@ -3,6 +3,7 @@ import type { Recipe } from "../../../shared/types.ts";
 import { api } from "../api.ts";
 import { go, href, replaceHash } from "../router.ts";
 import { scaleQty } from "../quantity.ts";
+import { photoUrl } from "../photo.ts";
 import { errorText, useT } from "../i18n.tsx";
 import { ErrorNote, RecipeMeta } from "../components/bits.tsx";
 import { StepText } from "../components/StepText.tsx";
@@ -68,7 +69,12 @@ export function RecipePage({ id, initialScale = 1 }: { id: number; initialScale?
 
   return (
     <article className="page recipe">
-      <header className="recipe-head">
+      <header className={recipe.photoVersion ? "recipe-head has-photo" : "recipe-head"}>
+        {recipe.photoVersion && (
+          <figure className="recipe-photo">
+            <img className="snapshot" src={photoUrl(recipe.id, recipe.photoVersion)} alt="" />
+          </figure>
+        )}
         <h1 dir="auto">{recipe.title}</h1>
         {recipe.description && <p className="lede" dir="auto">{recipe.description}</p>}
         <RecipeMeta recipe={{ tags: recipe.tags, prepMin: null, cookMin: null }} />

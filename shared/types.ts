@@ -14,6 +14,8 @@ export interface RecipeSummary {
   cookMin: number | null;
   tags: string[];
   ingredientCount: number;
+  /** Changes whenever the photo does (for cache-busting its URL); null when there's no photo. */
+  photoVersion: string | null;
 }
 
 export interface Recipe {
@@ -27,12 +29,13 @@ export interface Recipe {
   sourceUrl: string;
   tags: string[];
   ingredients: RecipeIngredient[];
+  photoVersion: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
-/** What the editor sends on create/update. */
-export type RecipeInput = Omit<Recipe, "id" | "createdAt" | "updatedAt">;
+/** What the editor sends on create/update (the photo has its own endpoint). */
+export type RecipeInput = Omit<Recipe, "id" | "createdAt" | "updatedAt" | "photoVersion">;
 
 export interface Ingredient {
   id: number;
