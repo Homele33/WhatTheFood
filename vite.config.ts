@@ -9,6 +9,6 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     host: true,
-    proxy: { "/api": "http://localhost:5174" },
+    proxy: { "/api": `http://localhost:${process.env.WTF_PORT ?? 5174}` },
   },
 });
