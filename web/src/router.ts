@@ -6,6 +6,7 @@ export type Route =
   | { name: "ingredients" }
   | { name: "list" }
   | { name: "recipe"; id: number; x: number }
+  | { name: "cookMode"; id: number; x: number }
   | { name: "edit"; id: number }
   | { name: "new" }
   | { name: "notFound" };
@@ -25,6 +26,7 @@ export function parseHash(hash: string): Route {
     const id = Number(parts[1]);
     if (parts.length === 2) return { name: "recipe", id, x: scaleParam(params.get("x")) };
     if (parts.length === 3 && parts[2] === "edit") return { name: "edit", id };
+    if (parts.length === 3 && parts[2] === "cook") return { name: "cookMode", id, x: scaleParam(params.get("x")) };
   }
   return { name: "notFound" };
 }
@@ -66,6 +68,7 @@ export const href = {
   ingredients: () => "#/ingredients",
   list: () => "#/list",
   recipe: (id: number, x?: number) => `#/recipe/${id}${scaleQuery(x)}`,
+  cookMode: (id: number, x?: number) => `#/recipe/${id}/cook${scaleQuery(x)}`,
   edit: (id: number) => `#/recipe/${id}/edit`,
   new: () => "#/new",
 };

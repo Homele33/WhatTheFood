@@ -594,6 +594,110 @@ li.bought .shop-name {
 .scaled-note { margin-top: 0.4rem; }
 .ingredients .qty.scaled { color: var(--ink); font-weight: 800; }
 
+/* ---------- Timers: ink while running, orange when they ring ---------- */
+.nobr { white-space: nowrap; }
+.timer-chip {
+  display: inline-flex; align-items: center; gap: 0.3rem; vertical-align: baseline;
+  margin-inline: 0.1rem; padding: 0 0.55rem 0.05rem; border-radius: 999px;
+  border: 2px solid var(--ink); background: var(--field); color: var(--ink);
+  font: inherit; font-weight: 800; line-height: 1.45; cursor: pointer;
+  transition: background 0.15s, transform 0.2s var(--ease-pop);
+}
+.timer-chip .ico { width: 0.95em; height: 0.95em; }
+.timer-chip:hover { background: var(--kraft-deep); transform: rotate(-2deg); }
+.timer-chip.running { background: var(--ink); color: #fff; font-variant-numeric: tabular-nums; cursor: default; transform: none; }
+.timer-chip.ringing { background: var(--orange); border-color: var(--orange-deep); animation: ring 0.9s var(--ease-out) infinite; }
+
+.timer-tray {
+  position: fixed; z-index: 20; inset-block-end: 1rem; inset-inline-end: 1rem;
+  display: grid; gap: 0.5rem; justify-items: end; max-width: calc(100vw - 2rem);
+}
+.main-cookmode ~ .timer-tray { inset-block-end: 7.6rem; }
+.timer {
+  display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: 0.15rem 0.5rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.8rem; padding-inline: 0.8rem 0.4rem;
+  border-radius: var(--r-sign); background: var(--ink); color: #fff;
+  box-shadow: 0 12px 26px -12px rgb(26 26 26 / 0.7); animation: stamp 0.34s var(--ease-pop) both;
+}
+.timer > .ico { width: 1.3rem; height: 1.3rem; }
+.timer-clock { font-family: var(--hand); font-weight: 800; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.timer-label {
+  color: #f3e9d6; font-size: 0.82rem; text-decoration: none; max-width: 11rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.timer-label:hover { text-decoration: underline; }
+.timer-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.05rem;
+  min-width: 2.4rem; height: 2.4rem; padding: 0 0.3rem; border: 0; border-radius: 8px;
+  background: #2d2a25; color: #fff; font-weight: 800; cursor: pointer;
+}
+.timer-btn .ico { width: 1rem; height: 1rem; }
+.timer-btn:hover { background: #45403a; }
+.timer.ringing { background: var(--orange); color: var(--ink); animation: ring 0.9s var(--ease-out) infinite; }
+.timer.ringing .timer-label { color: var(--ink); }
+.timer.ringing .timer-btn { background: var(--ink); }
+@keyframes ring { 0%, 100% { transform: rotate(0) scale(1); } 20% { transform: rotate(-4deg) scale(1.06); } 40% { transform: rotate(3deg) scale(1.06); } 60% { transform: rotate(0) scale(1); } }
+@media (max-width: 480px) { .timer-label { max-width: 7rem; } }
+
+/* ---------- Cook mode: one step, read from across the counter ---------- */
+.btn-cook { font-size: 1.1rem; }
+main.main-cookmode { padding: 0; }
+.cookmode {
+  min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr auto auto;
+  padding: 0.8rem clamp(1rem, 4vw, 3rem) 1rem; max-width: 64rem; margin: 0 auto;
+}
+.cookmode-bar { display: flex; align-items: center; gap: 0.6rem; }
+.cookmode-bar h1 {
+  flex: 1; min-width: 0; font-size: clamp(1.5rem, 4vw, 2.2rem);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cookmode-exit { padding-inline: 0.7rem; }
+.cookmode-progress { display: flex; gap: 0.35rem; margin: 0.9rem 0 0; }
+.cookmode-progress span { flex: 1; height: 0.45rem; border-radius: 999px; background: var(--kraft-deep); transition: background 0.25s; }
+.cookmode-progress .past { background: var(--ink-soft); }
+.cookmode-progress .now { background: var(--pink); }
+.cookmode-step { align-self: center; padding-block: clamp(1.5rem, 6vh, 4rem); animation: step-in 0.3s var(--ease-out) both; }
+@keyframes step-in { from { opacity: 0; translate: 0 0.8rem; } to { opacity: 1; translate: 0 0; } }
+.cookmode-count {
+  display: inline-block; font-family: var(--hand); font-weight: 800; font-size: 1.8rem; line-height: 1.2;
+  padding: 0.1rem 0.8rem 0.2rem; background: var(--card); clip-path: var(--cut-a); transform: rotate(-2deg);
+}
+.cookmode-text { font-size: clamp(1.7rem, 5.2vw, 3rem); line-height: 1.4; font-weight: 600; margin-top: 1rem; max-width: 34ch; text-wrap: pretty; }
+.cookmode-done { display: grid; gap: 1.4rem; justify-items: start; }
+.cookmode-done .cookmode-text { font-family: var(--hand); font-weight: 800; font-size: clamp(2.6rem, 8vw, 4.5rem); line-height: 1.05; }
+.cookmode-nav { display: flex; gap: 0.8rem; }
+.cookmode-nav .btn { flex: 1; min-height: 4.4rem; font-size: 1.35rem; border-radius: var(--r-panel); }
+.cookmode-nav .cookmode-prev { flex: 0 1 38%; }
+.cookmode-nav .btn .ico { width: 1.4em; height: 1.4em; }
+.cookmode-wake { text-align: center; margin-top: 0.7rem; font-size: 0.85rem; }
+.ico-next { transition: transform 0.2s var(--ease-out); }
+[dir="rtl"] .ico-next, .ico-next.flip-back { transform: scaleX(-1); }
+[dir="rtl"] .ico-next.flip-back { transform: none; }
+.keep-awake { position: fixed; inset-block-end: 0; inset-inline-start: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }
+
+.cookmode-sheet {
+  margin: auto auto 0; width: min(40rem, 100%); max-height: 85dvh; padding: 1rem 1.3rem 1.4rem;
+  border: 0; border-radius: var(--r-panel) var(--r-panel) 0 0; background: var(--paper); color: var(--ink);
+  box-shadow: 0 -10px 40px -10px rgb(26 26 26 / 0.5);
+}
+.cookmode-sheet[open] { animation: sheet-up 0.28s var(--ease-out); }
+@keyframes sheet-up { from { translate: 0 30%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+.cookmode-sheet::backdrop { background: rgb(26 26 26 / 0.45); }
+.cookmode-sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.cookmode-sheet h2 { font-size: 2.4rem; }
+.cookmode-sheet ul { list-style: none; padding: 0; margin: 0.5rem 0 0.8rem; }
+.cookmode-sheet li { border-top: 2px dashed var(--kraft-deep); }
+.cookmode-sheet li:first-child { border-top: 0; }
+.cookmode-sheet li button {
+  width: 100%; display: grid; grid-template-columns: 1.6rem 5rem 1fr; gap: 0.7rem; align-items: center;
+  min-height: 3.3rem; padding: 0.4rem 0.2rem; border: 0; background: none; cursor: pointer; text-align: start; font-size: 1.2rem;
+}
+.cookmode-sheet .mark { border: 2.5px solid var(--ink); width: 1.5rem; height: 1.5rem; }
+.cookmode-sheet [aria-pressed="true"] .mark { background: var(--pink); border-color: var(--pink); }
+.cookmode-sheet [aria-pressed="true"] .name { text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 3px; color: var(--ink-soft); }
+.cookmode-sheet .qty { color: var(--ink-soft); text-align: end; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.cookmode-sheet .note { color: var(--ink-soft); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

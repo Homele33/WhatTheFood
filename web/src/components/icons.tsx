@@ -46,3 +46,10 @@ export const LinkOutIcon = () => <Icon><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 
 export const ArrowDownIcon = () => <Icon><path d="M12 4v15M6 13l6 6 6-6" /></Icon>;
 export const ShareIcon = () => <Icon><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" /><path d="M8 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-2" /></Icon>;
 export const BasketIcon = () => <Icon><path d="M3.5 10h17l-1.6 9a1.5 1.5 0 0 1-1.5 1.2H6.6A1.5 1.5 0 0 1 5.1 19L3.5 10Z" /><path d="m8 10 3-6M16 10l-3-6" /></Icon>;
+export const TimerIcon = () => <Icon><circle cx="12" cy="13.5" r="7" /><path d="M12 10v3.5l2.2 1.6M9.5 3.5h5M12 3.5v3" /></Icon>;
+export const ListIcon = () => <Icon><path d="M9 6.5h11M9 12h11M9 17.5h11" /><circle cx="4.5" cy="6.5" r="1" fill="currentColor" /><circle cx="4.5" cy="12" r="1" fill="currentColor" /><circle cx="4.5" cy="17.5" r="1" fill="currentColor" /></Icon>;
+export const PotIcon = () => <Icon><path d="M4 10h16v6.5a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5V10Z" /><path d="M2 10h20M9 6.5c0-1 .8-1.5.8-2.5M14 6.5c0-1 .8-1.5.8-2.5" /></Icon>;
+/** Points to the next step in the reading direction (flipped in RTL by CSS); add "flip-back" for "previous". */
+export const ArrowNextIcon = ({ className = "" }: { className?: string }) => (
+  <Icon className={`ico ico-next ${className}`}><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
+);

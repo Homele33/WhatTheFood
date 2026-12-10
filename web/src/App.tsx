@@ -8,6 +8,8 @@ import { EditorPage } from "./pages/EditorPage.tsx";
 import { IngredientsPage } from "./pages/IngredientsPage.tsx";
 import { ListPage } from "./pages/ListPage.tsx";
 import { useShoppingList } from "./useShoppingList.ts";
+import { CookModePage } from "./pages/CookModePage.tsx";
+import { TimerTray } from "./timers.tsx";
 import { PlusIcon } from "./components/icons.tsx";
 
 export function App() {
@@ -23,7 +25,7 @@ export function App() {
 
   return (
     <>
-      <header className="topbar">
+      {route.name !== "cookMode" && <header className="topbar">
         <a className="wordmark" href={href.recipes()} aria-label={t.nav.home} dir="ltr">
           What<span>the</span>Food
         </a>
@@ -45,13 +47,14 @@ export function App() {
         >
           {t.switchTo}
         </button>
-      </header>
-      <main>
+      </header>}
+      <main className={route.name === "cookMode" ? "main-cookmode" : undefined}>
         {route.name === "recipes" && <RecipesPage initialQ={route.q} initialTags={route.tags} />}
         {route.name === "cook" && <CookPage />}
         {route.name === "ingredients" && <IngredientsPage />}
         {route.name === "list" && <ListPage />}
         {route.name === "recipe" && <RecipePage key={route.id} id={route.id} initialScale={route.x} />}
+        {route.name === "cookMode" && <CookModePage key={`c${route.id}`} id={route.id} scale={route.x} />}
         {route.name === "edit" && <EditorPage key={`e${route.id}`} id={route.id} />}
         {route.name === "new" && <EditorPage key="new" />}
         {route.name === "notFound" && (
@@ -61,6 +64,7 @@ export function App() {
           </section>
         )}
       </main>
+      <TimerTray />
     </>
   );
 }

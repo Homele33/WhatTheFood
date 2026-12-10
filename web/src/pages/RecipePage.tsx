@@ -5,7 +5,8 @@ import { go, href, replaceHash } from "../router.ts";
 import { scaleQty } from "../quantity.ts";
 import { errorText, useT } from "../i18n.tsx";
 import { ErrorNote, RecipeMeta } from "../components/bits.tsx";
-import { BasketIcon, CheckIcon, LinkOutIcon, MinusIcon, PencilIcon, PlusIcon, TrashIcon } from "../components/icons.tsx";
+import { StepText } from "../components/StepText.tsx";
+import { BasketIcon, CheckIcon, LinkOutIcon, MinusIcon, PencilIcon, PlusIcon, PotIcon, TrashIcon } from "../components/icons.tsx";
 
 /** Split instructions into steps, dropping any "1." / "2)" numbering the user typed. */
 export const toSteps = (text: string) =>
@@ -86,6 +87,9 @@ export function RecipePage({ id, initialScale = 1 }: { id: number; initialScale?
           {facts.map((f) => <li key={f}>{f}</li>)}
         </ul>}
         <div className="actions">
+          {steps.length > 0 && (
+            <a className="btn btn-primary btn-cook" href={href.cookMode(recipe.id, scale)}><PotIcon />{t.recipe.startCooking}</a>
+          )}
           <a className="btn" href={href.edit(recipe.id)}><PencilIcon />{t.recipe.edit}</a>
           <button type="button" className="btn btn-quiet" onClick={remove}><TrashIcon />{t.recipe.delete}</button>
           {recipe.sourceUrl && <a className="linkish" href={recipe.sourceUrl} target="_blank" rel="noreferrer">{t.recipe.source}<LinkOutIcon /></a>}
@@ -150,7 +154,7 @@ export function RecipePage({ id, initialScale = 1 }: { id: number; initialScale?
         <section className="steps">
           <h2>{t.recipe.method}</h2>
           {steps.length ? (
-            <ol>{steps.map((s, n) => <li key={n} dir="auto">{s}</li>)}</ol>
+            <ol>{steps.map((s, n) => <li key={n} dir="auto"><StepText text={s} step={n} recipe={recipe} /></li>)}</ol>
           ) : (
             <p className="hint">{t.recipe.noSteps} <a href={href.edit(recipe.id)}>{t.recipe.addSteps}</a>.</p>
           )}
