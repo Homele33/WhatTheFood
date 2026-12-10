@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "gamified-app": {
+      "commit": "5898d2fe6b4fe3696dac5b813a52a2ddeabbff45",
+      "computedHash": "bf63879d868c9019cb21d4ddce8ee0eca7203eb10080f6e3db8e7e439a6f1fc8",
+      "skillPath": "design-templates/gamified-app/SKILL.md",
+      "source": "nexu-io/open-design",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

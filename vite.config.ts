@@ -10,5 +10,6 @@ export default defineConfig({
     strictPort: true,
     host: true,
     proxy: { "/api": `http://localhost:${process.env.WTF_PORT ?? 5174}` },
+    allowedHosts: ["omarchy.local"],
   },
 });
