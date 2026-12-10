@@ -1,17 +1,25 @@
 import { useEffect, useState } from "react";
 import type { Recipe } from "../../../shared/types.ts";
 import { api } from "../api.ts";
-import { go, href } from "../router.ts";
+import { go, href, replaceHash } from "../router.ts";
+import { scaleQty } from "../quantity.ts";
 import { errorText, useT } from "../i18n.tsx";
 import { ErrorNote, RecipeMeta } from "../components/bits.tsx";
-import { BasketIcon, CheckIcon, LinkOutIcon, PencilIcon, TrashIcon } from "../components/icons.tsx";
+import { BasketIcon, CheckIcon, LinkOutIcon, MinusIcon, PencilIcon, PlusIcon, TrashIcon } from "../components/icons.tsx";
 
 /** Split instructions into steps, dropping any "1." / "2)" numbering the user typed. */
 export const toSteps = (text: string) =>
   text.split(/\n+/).map((s) => s.replace(/^\s*(\d+[.)]|[-*•])\s*/, "").trim()).filter(Boolean);
 
-export function RecipePage({ id }: { id: number }) {
+const MULTIPLIERS = [0.5, 1, 2, 3];
+
+export function RecipePage({ id, initialScale = 1 }: { id: number; initialScale?: number }) {
   const t = useT();
+  const [scale, setScaleState] = useState(initialScale);
+  const setScale = (x: number) => {
+    setScaleState(x);
+    replaceHash(href.recipe(id, x));
+  };
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [owned, setOwned] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
@@ -51,8 +59,8 @@ export function RecipePage({ id }: { id: number }) {
 
   const steps = toSteps(recipe.instructions);
   const missing = recipe.ingredients.filter((i) => !i.optional && !owned.has(i.name));
+  const servings = recipe.servings ? Math.max(1, Math.round(recipe.servings * scale)) : null;
   const facts = [
-    recipe.servings ? t.recipe.serves(recipe.servings) : null,
     recipe.prepMin ? t.recipe.prep(recipe.prepMin) : null,
     recipe.cookMin ? t.recipe.cookTime(recipe.cookMin) : null,
   ].filter((f): f is string => f !== null);
@@ -63,11 +71,20 @@ export function RecipePage({ id }: { id: number }) {
         <h1 dir="auto">{recipe.title}</h1>
         {recipe.description && <p className="lede" dir="auto">{recipe.description}</p>}
         <RecipeMeta recipe={{ tags: recipe.tags, prepMin: null, cookMin: null }} />
-        {facts.length > 0 && (
-          <ul className="facts">
-            {facts.map((f) => <li key={f}>{f}</li>)}
-          </ul>
-        )}
+        {(servings || facts.length > 0) && <ul className="facts">
+          {recipe.servings && servings && (
+            <li className="serves">
+              <button type="button" aria-label={t.recipe.fewer} disabled={servings <= 1} onClick={() => setScale((servings - 1) / recipe.servings!)}>
+                <MinusIcon />
+              </button>
+              <span key={servings} aria-live="polite">{t.recipe.serves(servings)}</span>
+              <button type="button" aria-label={t.recipe.more} onClick={() => setScale((servings + 1) / recipe.servings!)}>
+                <PlusIcon />
+              </button>
+            </li>
+          )}
+          {facts.map((f) => <li key={f}>{f}</li>)}
+        </ul>}
         <div className="actions">
           <a className="btn" href={href.edit(recipe.id)}><PencilIcon />{t.recipe.edit}</a>
           <button type="button" className="btn btn-quiet" onClick={remove}><TrashIcon />{t.recipe.delete}</button>
@@ -77,7 +94,23 @@ export function RecipePage({ id }: { id: number }) {
 
       <div className="recipe-body">
         <section className="ingredients">
-          <h2>{t.recipe.ingredients}</h2>
+          <div className="ingredients-head">
+            <h2>{t.recipe.ingredients}</h2>
+            {!recipe.servings && recipe.ingredients.some((i) => i.quantity) && (
+              <div className="multipliers" role="group" aria-label={t.recipe.scaleBy}>
+                {MULTIPLIERS.map((x) => (
+                  <button key={x} type="button" className="chip" aria-pressed={scale === x} onClick={() => setScale(x)} dir="ltr">
+                    ×{x === 0.5 ? "½" : x}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {scale !== 1 && (
+            <p className="hint scaled-note">
+              {t.recipe.scaled} <button type="button" className="linkish" onClick={() => setScale(1)}>{t.recipe.unscale}</button>
+            </p>
+          )}
           {missing.length > 0 ? (
             <p className="hint missing">
               {t.recipe.missing(missing.map((i) => i.name))}{" "}
@@ -100,7 +133,9 @@ export function RecipePage({ id }: { id: number }) {
                   <span className="mark" role="img" aria-label={have ? t.recipe.have : i.optional ? t.recipe.optionalMark : t.recipe.need}>
                     {have && <CheckIcon />}
                   </span>
-                  <span className="qty">{[i.quantity, i.unit].filter(Boolean).join(" ")}</span>
+                  <span className={scale !== 1 && i.quantity ? "qty scaled" : "qty"}>
+                    {[scaleQty(i.quantity, scale, i.unit), i.unit].filter(Boolean).join(" ")}
+                  </span>
                   <span className="name">
                     {i.name}
                     {i.note && <span className="note">, {i.note}</span>}

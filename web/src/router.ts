@@ -5,7 +5,7 @@ export type Route =
   | { name: "cook" }
   | { name: "ingredients" }
   | { name: "list" }
-  | { name: "recipe"; id: number }
+  | { name: "recipe"; id: number; x: number }
   | { name: "edit"; id: number }
   | { name: "new" }
   | { name: "notFound" };
@@ -23,11 +23,19 @@ export function parseHash(hash: string): Route {
   if (parts[0] === "list" && parts.length === 1) return { name: "list" };
   if (parts[0] === "recipe" && /^\d+$/.test(parts[1] ?? "")) {
     const id = Number(parts[1]);
-    if (parts.length === 2) return { name: "recipe", id };
+    if (parts.length === 2) return { name: "recipe", id, x: scaleParam(params.get("x")) };
     if (parts.length === 3 && parts[2] === "edit") return { name: "edit", id };
   }
   return { name: "notFound" };
 }
+
+/** The ?x= scale factor: a positive number, 1 when missing or unreadable. */
+function scaleParam(raw: string | null): number {
+  const x = Number(raw);
+  return raw && Number.isFinite(x) && x > 0 ? Math.min(x, 50) : 1;
+}
+
+const scaleQuery = (x = 1) => (x === 1 ? "" : `?x=${Math.round(x * 1000) / 1000}`);
 
 export function useRoute(): Route {
   const [hash, setHash] = useState(location.hash);
@@ -57,7 +65,7 @@ export const href = {
   cook: () => "#/cook",
   ingredients: () => "#/ingredients",
   list: () => "#/list",
-  recipe: (id: number) => `#/recipe/${id}`,
+  recipe: (id: number, x?: number) => `#/recipe/${id}${scaleQuery(x)}`,
   edit: (id: number) => `#/recipe/${id}/edit`,
   new: () => "#/new",
 };

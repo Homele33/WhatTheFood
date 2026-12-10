@@ -51,7 +51,7 @@ export function App() {
         {route.name === "cook" && <CookPage />}
         {route.name === "ingredients" && <IngredientsPage />}
         {route.name === "list" && <ListPage />}
-        {route.name === "recipe" && <RecipePage key={route.id} id={route.id} />}
+        {route.name === "recipe" && <RecipePage key={route.id} id={route.id} initialScale={route.x} />}
         {route.name === "edit" && <EditorPage key={`e${route.id}`} id={route.id} />}
         {route.name === "new" && <EditorPage key="new" />}
         {route.name === "notFound" && (

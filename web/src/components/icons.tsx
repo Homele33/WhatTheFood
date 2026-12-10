@@ -33,6 +33,7 @@ export const DiceIcon = () => (
   </Icon>
 );
 export const PlusIcon = () => <Icon><path d="M12 5v14M5 12h14" /></Icon>;
+export const MinusIcon = () => <Icon><path d="M5 12h14" /></Icon>;
 export const SearchIcon = () => <Icon><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></Icon>;
 export const CheckIcon = () => <Icon><path d="m4.5 12.5 4.5 4.5 10.5-11" /></Icon>;
 export const CopyIcon = () => <Icon><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></Icon>;
