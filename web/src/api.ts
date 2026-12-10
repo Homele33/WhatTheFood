@@ -41,6 +41,7 @@ export const api = {
   ingredients: () => req<Ingredient[]>("/ingredients"),
   updateIngredient: (id: number, patch: { name?: string; isStaple?: boolean }) =>
     req<Ingredient[]>(`/ingredients/${id}`, { method: "PATCH", json: patch }),
+  mergeIngredients: (from: number[], into: number) => req<Ingredient[]>("/ingredients/merge", { method: "POST", json: { from, into } }),
   tags: () => req<Tag[]>("/tags"),
   pantry: () => req<number[]>("/pantry"),
   setPantry: (ids: number[]) => req<number[]>("/pantry", { method: "PUT", json: ids }),

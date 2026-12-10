@@ -56,6 +56,14 @@ export function createApi(db: DatabaseSync) {
 
   api.get("/ingredients", (c) => c.json(repo.listIngredients(db)));
 
+  // Registered before /ingredients/:id for the same reason as /recipes/random.
+  api.post("/ingredients/merge", async (c) => {
+    const body = await c.req.json<{ from?: unknown; into?: unknown }>();
+    if (!Array.isArray(body.from) || !Number.isInteger(body.into)) throw new repo.BadInput("merge_needs_two");
+    repo.mergeIngredients(db, body.from.map(Number), Number(body.into));
+    return c.json(repo.listIngredients(db));
+  });
+
   api.patch("/ingredients/:id", async (c) => {
     repo.updateIngredient(db, idParam(c.req.param("id")), await c.req.json());
     return c.json(repo.listIngredients(db));

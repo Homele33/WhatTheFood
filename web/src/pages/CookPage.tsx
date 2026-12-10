@@ -127,9 +127,12 @@ export function CookPage() {
         <div className="staples">
           <div className="staples-head">
             <h2>{t.cook.staples}</h2>
-            <button type="button" className="linkish" aria-pressed={editStaples} onClick={() => setEditStaples((v) => !v)}>
-              {editStaples ? t.cook.done : t.cook.edit}
-            </button>
+            <span className="staples-tools">
+              <a className="linkish" href={href.ingredients()}>{t.cook.manage}</a>
+              <button type="button" className="linkish" aria-pressed={editStaples} onClick={() => setEditStaples((v) => !v)}>
+                {editStaples ? t.cook.done : t.cook.edit}
+              </button>
+            </span>
           </div>
           <p className="hint">{t.cook.staplesHint}</p>
           <div className={editStaples ? "signs editing" : "signs"}>

@@ -5,12 +5,13 @@ import { RecipesPage } from "./pages/RecipesPage.tsx";
 import { CookPage } from "./pages/CookPage.tsx";
 import { RecipePage } from "./pages/RecipePage.tsx";
 import { EditorPage } from "./pages/EditorPage.tsx";
+import { IngredientsPage } from "./pages/IngredientsPage.tsx";
 import { PlusIcon } from "./components/icons.tsx";
 
 export function App() {
   const route = useRoute();
   const { t, setLang } = useI18n();
-  const section = route.name === "cook" ? "cook" : route.name === "new" ? "new" : "recipes";
+  const section = route.name === "cook" || route.name === "ingredients" ? "cook" : route.name === "new" ? "new" : "recipes";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -40,6 +41,7 @@ export function App() {
       <main>
         {route.name === "recipes" && <RecipesPage initialQ={route.q} initialTags={route.tags} />}
         {route.name === "cook" && <CookPage />}
+        {route.name === "ingredients" && <IngredientsPage />}
         {route.name === "recipe" && <RecipePage key={route.id} id={route.id} />}
         {route.name === "edit" && <EditorPage key={`e${route.id}`} id={route.id} />}
         {route.name === "new" && <EditorPage key="new" />}

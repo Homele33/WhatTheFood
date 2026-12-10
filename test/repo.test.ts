@@ -72,3 +72,40 @@ test("delete removes the recipe from search", () => {
   assert.equal(repo.listRecipes(db, { q: "שקשוקה" }).length, 0);
   assert.throws(() => repo.getRecipe(db, id), repo.NotFound);
 });
+
+test("merging ingredients moves recipes, pantry and staples to the kept name", () => {
+  const db = seeded();
+  // A duplicate the way a user makes one: "בצל יבש" in a new recipe, next to the shakshuka's "בצל".
+  const extra = repo.saveRecipe(db, {
+    title: "פסטה בצל", description: "", instructions: "", servings: null, prepMin: null, cookMin: null, sourceUrl: "", tags: [],
+    ingredients: [
+      { name: "בצל יבש", quantity: "2", unit: "", note: "", optional: false },
+      { name: "בצל", quantity: "1", unit: "", note: "לקישוט", optional: false },
+    ],
+  });
+  const dup = idOf(db, "בצל יבש"), keep = idOf(db, "בצל");
+  repo.setPantry(db, [dup]);
+  repo.updateIngredient(db, dup, { isStaple: true });
+
+  repo.mergeIngredients(db, [dup], keep);
+
+  assert.ok(!repo.listIngredients(db).some((i) => i.name === "בצל יבש"));
+  const kept = repo.listIngredients(db).find((i) => i.id === keep)!;
+  assert.equal(kept.isStaple, true);
+  assert.deepEqual(repo.getPantry(db), [keep]);
+  // The recipe that had both keeps one row: the target's own.
+  const r = repo.getRecipe(db, extra);
+  assert.deepEqual(r.ingredients.map((i) => [i.name, i.quantity]), [["בצל", "1"]]);
+  assert.ok(repo.listRecipes(db, { q: "בצל" }).some((x) => x.id === extra));
+});
+
+test("merging moves a recipe that only had the duplicate", () => {
+  const db = seeded();
+  const id = repo.saveRecipe(db, {
+    title: "test", description: "", instructions: "", servings: null, prepMin: null, cookMin: null, sourceUrl: "", tags: [],
+    ingredients: [{ name: "ביצה", quantity: "1", unit: "", note: "", optional: false }],
+  });
+  repo.mergeIngredients(db, [idOf(db, "ביצה")], idOf(db, "ביצים"));
+  assert.deepEqual(repo.getRecipe(db, id).ingredients.map((i) => i.name), ["ביצים"]);
+  assert.throws(() => repo.mergeIngredients(db, [idOf(db, "ביצים")], idOf(db, "ביצים")), repo.BadInput);
+});

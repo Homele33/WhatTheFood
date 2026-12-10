@@ -240,6 +240,38 @@ export function updateIngredient(db: DatabaseSync, id: number, patch: { name?: s
   });
 }
 
+/**
+ * Fold duplicate ingredients into one. Recipes that used a source now use the target (a recipe
+ * that had both keeps its target row), the pantry and "always on hand" carry over, and the
+ * sources are deleted.
+ */
+export function mergeIngredients(db: DatabaseSync, fromIds: number[], intoId: number) {
+  const from = [...new Set(fromIds.filter((id) => Number.isInteger(id) && id !== intoId))];
+  if (!from.length) throw new BadInput("merge_needs_two");
+  tx(db, () => {
+    const exists = db.prepare("SELECT is_staple FROM ingredients WHERE id = ?");
+    if (!exists.get(intoId) || from.some((id) => !exists.get(id))) throw new NotFound();
+    const fromJson = JSON.stringify(from);
+    const affected = (db
+      .prepare("SELECT DISTINCT recipe_id FROM recipe_ingredients WHERE ingredient_id IN (SELECT value FROM json_each(?))")
+      .all(fromJson) as Row[]).map((r) => Number(r.recipe_id));
+
+    for (const id of from) {
+      db.prepare(`DELETE FROM recipe_ingredients WHERE ingredient_id = ?
+                  AND recipe_id IN (SELECT recipe_id FROM recipe_ingredients WHERE ingredient_id = ?)`).run(id, intoId);
+      db.prepare("UPDATE recipe_ingredients SET ingredient_id = ? WHERE ingredient_id = ?").run(intoId, id);
+    }
+    if (db.prepare("SELECT 1 FROM pantry WHERE ingredient_id IN (SELECT value FROM json_each(?))").get(fromJson)) {
+      db.prepare("INSERT OR IGNORE INTO pantry (ingredient_id) VALUES (?)").run(intoId);
+    }
+    if (db.prepare("SELECT 1 FROM ingredients WHERE is_staple = 1 AND id IN (SELECT value FROM json_each(?))").get(fromJson)) {
+      db.prepare("UPDATE ingredients SET is_staple = 1 WHERE id = ?").run(intoId);
+    }
+    db.prepare("DELETE FROM ingredients WHERE id IN (SELECT value FROM json_each(?))").run(fromJson);
+    for (const id of affected) refreshFts(db, id);
+  });
+}
+
 export function listTags(db: DatabaseSync): Tag[] {
   return (db
     .prepare(`SELECT t.name, count(rt.recipe_id) AS rc FROM tags t LEFT JOIN recipe_tags rt ON rt.tag_id = t.id

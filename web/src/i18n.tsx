@@ -47,6 +47,7 @@ const en = {
     staplesHint: "These count as owned in every match.",
     edit: "Edit",
     done: "Done",
+    manage: "Fix names",
     slider: (n: number) => (
       <>Show recipes missing up to <strong>{n}</strong> {n === 1 ? "ingredient" : "ingredients"}</>
     ),
@@ -62,6 +63,27 @@ const en = {
     coverage: (have: number, req: number) => `You have ${have} of ${req} ingredients`,
   },
 
+
+  ingredientsAdmin: {
+    title: "Ingredients",
+    hint: "Fix spelling and merge duplicates, so every recipe that uses an ingredient matches the same tick.",
+    back: "Back to what can I cook",
+    find: "Find an ingredient…",
+    none: "No ingredient by that name.",
+    recipes: (n: number) => (n === 0 ? "in your kitchen only" : n === 1 ? "1 recipe" : `${n} recipes`),
+    staple: "always on hand",
+    rename: (name: string) => `Rename ${name}`,
+    save: "Save",
+    cancel: "Cancel",
+    mergeMode: "Merge duplicates",
+    mergeHint: "Tick the names that mean the same thing.",
+    done: "Done",
+    keep: "Keep the name",
+    merge: (n: number) => `Merge ${n}`,
+    merged: (name: string) => `Merged into ${name}.`,
+    clash: (name: string) => `There's already an ingredient called “${name}”. Merge into it?`,
+    mergeInto: "Merge",
+  },
   recipe: {
     gone: "This recipe doesn't exist anymore.",
     back: "Back to recipes",
@@ -135,6 +157,7 @@ const en = {
     server_error: "The server hit an error. Try again; if it keeps happening, check the terminal running it.",
     bad_pantry: "Couldn't save your ingredients. Reload the page and try again.",
     no_match: "No recipe matches.",
+    merge_needs_two: "Pick at least two ingredients to merge.",
     network: "Can't reach the WhatTheFood server. Check that it's running.",
   } as Record<string, string>,
 };
@@ -186,6 +209,7 @@ const he: Dict = {
     staplesHint: "המצרכים האלה נחשבים כקיימים בכל התאמה.",
     edit: "עריכה",
     done: "סיום",
+    manage: "תיקון שמות",
     slider: (n: number) => (
       <>להציג מתכונים שחסרים בהם עד {n === 1 ? <><strong>מצרך אחד</strong></> : <><strong>{n}</strong> מצרכים</>}</>
     ),
@@ -201,6 +225,27 @@ const he: Dict = {
     coverage: (have: number, req: number) => `יש לכם ${have} מתוך ${req} מצרכים`,
   },
 
+
+  ingredientsAdmin: {
+    title: "מצרכים",
+    hint: "כאן מתקנים שמות וממזגים כפילויות, כדי שכל מתכון עם אותו מצרך יתאים לאותו סימון.",
+    back: "חזרה למה אפשר לבשל",
+    find: "חיפוש מצרך…",
+    none: "אין מצרך בשם הזה.",
+    recipes: (n: number) => (n === 0 ? "רק במטבח" : n === 1 ? "מתכון אחד" : `${n} מתכונים`),
+    staple: "תמיד בבית",
+    rename: (name: string) => `שינוי השם ${name}`,
+    save: "שמירה",
+    cancel: "ביטול",
+    mergeMode: "מיזוג כפילויות",
+    mergeHint: "סמנו את השמות שמתכוונים לאותו דבר.",
+    done: "סיום",
+    keep: "השם שנשאר",
+    merge: (n: number) => `מיזוג ${n}`,
+    merged: (name: string) => `מוזג לתוך ${name}.`,
+    clash: (name: string) => `כבר יש מצרך בשם ״${name}״. למזג לתוכו?`,
+    mergeInto: "מיזוג",
+  },
   recipe: {
     gone: "המתכון הזה כבר לא קיים.",
     back: "חזרה למתכונים",
@@ -275,6 +320,7 @@ const he: Dict = {
     server_error: "קרתה שגיאה בשרת. נסו שוב; אם זה חוזר, בדקו את הטרמינל שבו הוא רץ.",
     bad_pantry: "לא הצלחנו לשמור את המצרכים. רעננו את הדף ונסו שוב.",
     no_match: "אין מתכון מתאים.",
+    merge_needs_two: "צריך לבחור לפחות שני מצרכים למיזוג.",
     network: "אין חיבור לשרת של WhatTheFood. בדקו שהוא רץ.",
   },
 };

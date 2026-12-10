@@ -475,6 +475,53 @@ li.optional .mark { border: 2px solid var(--line); }
   pointer-events: none;
 }
 
+/* ---------- Ingredients admin ---------- */
+.admin { max-width: 52rem; }
+.admin-head h1 { font-size: clamp(3rem, 7vw, 4.2rem); margin-top: 0.4rem; }
+.admin-head .hint { margin: 0.35rem 0 1rem; }
+.admin-tools { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.admin-tools .pantry-filter { flex: 1 1 16rem; }
+.staples-tools { display: inline-flex; gap: 0.6rem; flex-wrap: wrap; }
+.notice {
+  background: var(--pink-soft); color: var(--pink-deep); font-weight: 700;
+  border: 2px solid var(--pink-deep); padding: 0.6rem 0.9rem; border-radius: var(--r-field); margin: 1rem 0;
+}
+.admin-list {
+  list-style: none; margin: 1.4rem 0 0; padding: 0.3rem clamp(0.8rem, 3vw, 1.6rem);
+  background: var(--paper); border-radius: var(--r-panel); box-shadow: var(--lift);
+}
+.admin-list > li { border-bottom: 2px dashed var(--line); padding-block: 0.15rem; }
+.admin-list > li:last-child { border-bottom: 0; }
+.admin-list > li.hint { padding: 1rem 0; }
+.admin-row {
+  width: 100%; display: flex; align-items: center; gap: 0.7rem; min-height: 3.2rem;
+  padding: 0.45rem 0.4rem; border: 0; border-radius: 8px; background: none; cursor: pointer; text-align: start;
+}
+.admin-row:hover { background: var(--kraft); }
+.admin-row > .ico { color: var(--ink-soft); }
+.admin-row .mark { border: 2.5px solid var(--ink); width: 1.4rem; height: 1.4rem; }
+.admin-row[aria-pressed="true"] .mark { background: var(--pink); border-color: var(--pink); }
+.admin-name { font-family: var(--hand); font-weight: 800; font-size: 1.55rem; line-height: 1.15; flex: 1; }
+.admin-counts { display: flex; gap: 0.4rem; align-items: center; color: var(--ink-soft); font-size: 0.9rem; white-space: nowrap; }
+.admin-counts .tag { border: 1.5px solid var(--ink-soft); padding: 0 0.55rem; border-radius: 999px; font-weight: 600; }
+.rename { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.45rem 0; }
+.rename input {
+  flex: 1 1 12rem; padding: 0.5rem 0.8rem; font-family: var(--hand); font-weight: 800; font-size: 1.45rem;
+  border: 2px solid var(--ink); border-radius: var(--r-field); background: var(--field);
+}
+.rename input:focus { outline: none; box-shadow: 0 0 0 3px var(--field), 0 0 0 6px var(--ink); }
+.clash {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.2rem 0 0.6rem;
+  padding: 0.6rem 0.8rem; border-radius: var(--r-field); background: var(--orange-soft); color: var(--orange-deep); font-weight: 700;
+}
+.clash span { flex: 1 1 14rem; }
+.merge-bar { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: space-between; }
+.keep { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; border: 0; padding: 0; margin: 0; }
+.keep legend { float: inline-start; font-weight: 800; margin-inline-end: 0.4rem; }
+.keep .chip input { position: absolute; opacity: 0; pointer-events: none; }
+.keep .chip[data-on="true"] { background: var(--ink); color: #fff; }
+.keep .chip:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
