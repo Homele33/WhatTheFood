@@ -23,18 +23,20 @@ Set `WTF_PORT` to change the port and `WTF_DB` to use a different database file.
 
 ## Where the data lives
 
-All recipes are in one SQLite file, `data/recipes.db`. To back up, copy that file.
+Everything (recipes, their photos, the pantry and the shopping list) is in one SQLite file, `data/recipes.db`. To back up, copy that file.
 
 ## Pages
 
 - **Recipes**: search by name, ingredient or step, filter by tags, or press "Surprise me" for a random recipe from the current list.
-- **What can I cook?**: tick the ingredients you have. Results are split into *Cook now* and *Almost there*, with the missing items listed to buy. "Always on hand" items (salt, oil, …) count as owned. Use Edit to change them.
-- **Recipe**: shows which ingredients you're missing.
-- **New / Edit recipe**: ingredient names autocomplete from existing ones, so matching stays consistent. Use "Paste a list" to add lines like `200 g spaghetti`.
+- **What can I cook?**: tick the ingredients you have. Results are split into *Cook now* and *Almost there*, with the missing items listed to buy and a button that puts them on the shopping list. "Always on hand" items (salt, oil, …) count as owned. Use Edit to change them, and "Fix names" to rename or merge duplicate ingredients.
+- **Shopping list**: take it to the shop. Ticking an item bought adds it to your kitchen, so *What can I cook?* counts it right away.
+- **Recipe**: shows which ingredients you're missing. The − / + on the servings sign scales every amount. Cooking times in the steps ("10 דקות") are buttons that start a timer.
+- **Cook mode** ("Start cooking"): one step at a time in big type, with the screen kept on. Over plain `http://` from a phone the browser has no Wake Lock, so the app plays a tiny silent video instead to keep the screen awake.
+- **New / Edit recipe**: ingredient names autocomplete from existing ones, so matching stays consistent. Use "Paste a list" to add lines like `200 g spaghetti`. Add one photo per recipe from the camera or gallery; it's shrunk before upload.
 
 ## Development
 
-- `npm test`: unit tests for matching, search and the ingredient-line parser (Hebrew and English)
+- `npm test`: unit tests for matching, search, merging, the shopping list, photos, the ingredient-line parser, scaling amounts and finding cooking times (Hebrew and English)
 - Interface text lives in `web/src/i18n.tsx`; styles use logical properties (`margin-inline-start`, …) so both directions work.
 - Search is substring-based (SQLite FTS5 trigram index), so a Hebrew word is found even with a prefix such as ו/ה/ב/ל attached, and vowel points are ignored.
 - `npm run typecheck`

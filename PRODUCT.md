@@ -26,8 +26,9 @@ Local and private (one SQLite file on the home machine, no account, no cloud). M
 
 ## Capabilities and Constraints
 
-- Pages: Recipes (search, tag filters, surprise me), What can I cook? (tick pantry ingredients, "always on hand" staples, max-missing slider, cook-now / almost-there results with a copyable buy list), Recipe view (have/need marks per ingredient, numbered steps), New/Edit recipe (ingredient rows with autocomplete, paste-a-list parser, tags).
-- Recipes have no photos; the data model holds title, description, tags, times, servings, ingredients and steps only.
+- Pages: Recipes (search, tag filters, surprise me, photo thumbnails), What can I cook? (tick pantry ingredients, "always on hand" staples, max-missing slider, cook-now / almost-there results that add their missing items to the shopping list), Shopping list (items bought go straight into the pantry; free-text items too; shared through the phone's share sheet), Recipe view (have/need marks per ingredient, a servings stepper that scales every amount, steps whose cooking times start timers), Cook mode (one step at a time in very large type, screen kept awake, scaled ingredients in a sheet), Ingredients (rename and merge duplicate ingredient names), New/Edit recipe (ingredient rows with autocomplete, paste-a-list parser, tags, one photo).
+- Kitchen timers run across every page and survive a reload; they ring with a beep, a buzz and a wobble.
+- Each recipe may have one photo, shrunk in the browser to about 1600px and kept inside the same SQLite file.
 - Stack: Node 26 + Hono + node:sqlite, Vite + React. Styles use logical properties so both directions work.
 
 ## Brand Commitments
@@ -39,7 +40,7 @@ Local and private (one SQLite file on the home machine, no account, no cloud). M
 ## Evidence on Hand
 
 - 9 Hebrew sample recipes in `server/seed-data.ts` (shakshuka, aglio olio, stir-fry, tomato soup, banana pancakes, chickpea curry, and others).
-- No photos, illustrations, logo files or testimonials exist.
+- No stock photos, illustrations, logo files or testimonials exist; recipe photos are the household's own.
 
 ## Product Principles
 

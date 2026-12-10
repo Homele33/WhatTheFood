@@ -345,7 +345,7 @@ Recipes are never cards: they are rows on one paper sheet, the title in hand at 
 ### Navigation
 - **Style:** a marker-black bar across the top: the wordmark in hand lettering at 2.3rem in white with "the" in fluoro pink, nav links in cream at weight 800, and an underlined text language switch pushed to the inline end.
 - **States:** hover lifts the link to a lighter black with white text; the current page is a marker-green sign with black text tilted -2deg.
-- **Mobile:** below 640px the nav takes its own row and its three links spread edge to edge at 0.9rem.
+- **Mobile:** below 640px the nav takes its own row and its four links spread edge to edge at 0.9rem; "New recipe" shrinks to its + icon so they fit at 375px.
 
 ### Pantry Sign (signature)
 The heart of the stall: one cardboard sign per ingredient, hand-lettered at 1.6rem, at least 2.9rem tall. Tapping it presses it: the fill turns fluoro pink, a check icon appears before the name, its drop shadow turns fuchsia, and it pops (320ms: swings to three times its tilt the other way at 1.16 scale, settles back through 0.97). Hover straightens the sign and lifts it 2px at 1.04 scale on the overshoot curve; press squashes it to 0.95. Staples ("always on hand") are smaller paper signs in Assistant at 1rem/700, flat and untilted, disabled until edit mode, where every sign loses its fill and shows a dashed black outline.
@@ -355,6 +355,18 @@ A have/required count ("5/7") in hand digits at 1.9rem on a green (cookable) or 
 
 ### Step Numbers
 Method steps are numbered by 2.6rem cardboard squares in hand digits (1.8rem), alternating cuts and tilting -3deg and 3deg, beside 1.18rem body text.
+
+### Snapshot (recipe photo)
+A photo is a print taped to the stall: a fresh-white border (0.45rem, deeper at the bottom like an instant print), the high paper lift, a 2.2deg tilt and a strip of translucent masking tape across the top edge. On the recipe page it stands at the end side of the header (up to 22rem) and moves above the title on phones; recipe rows carry a small 5.5rem version at the start edge, tilting alternately and straightening on hover. Photos never appear in cook mode.
+
+### Timer
+Cooking times inside steps are inline pills (2px black border, fresh sheet, weight 800) with a stopwatch icon; tapping one starts a timer and the pill turns marker black with the countdown in tabular digits. Running timers stack in a tray at the bottom end corner as black torn-radius slabs with the countdown in hand digits at 1.9rem, the recipe and step label in cream, and +1 / x tools. When a timer runs out it turns shuk orange and wobbles (the one repeating motion in the app, and only until dismissed; off under reduced motion) while the phone beeps and buzzes.
+
+### Shopping List
+Rows on one paper panel like the recipe list: each item in hand lettering at 1.85rem behind a dashed burnt-orange ring (to buy). Ticking it fills the ring fluoro pink (now in your kitchen) and strikes the name through in pink. Bought items gather in a second, unlifted dashed panel below with a pink count badge. The nav tab carries an orange count badge of items still to buy.
+
+### Cook Mode
+A full-screen page without the top bar: exit, title and an Ingredients button across the top, a row of progress segments (pink for the current step), then a single step in Assistant at clamp(1.7rem, 5.2vw, 3rem) under a cardboard "step 3 of 7" tag, and two 4.4rem buttons at the bottom (next is the black slab). Next sits on the reading direction's forward side, so it is on the left in Hebrew. Ingredients open as a paper bottom sheet with tick-off rows.
 
 ## Do's and Don'ts
 
@@ -377,5 +389,5 @@ Method steps are numbered by 2.6rem cardboard squares in hand digits (1.8rem), a
 - **Don't** draw cardboard as a plain or rounded rectangle, or shade it with a rectangular box-shadow.
 - **Don't** use grey or black ambient shadows; shadows are warm brown or take the element's own colour.
 - **Don't** use the overshoot curve (cubic-bezier(0.34, 1.56, 0.64, 1)) on anything but signs, time tags and stamps.
-- **Don't** loop any animation or add ambient motion.
+- **Don't** loop any animation or add ambient motion. The one exception is a timer that has run out: it wobbles until dismissed.
 - **Don't** use a surface lighter than fresh sheet (#fffaf0); pure white appears only as text on marker black.
