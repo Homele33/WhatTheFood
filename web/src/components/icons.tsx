@@ -43,3 +43,5 @@ export const PencilIcon = () => <Icon><path d="M4 20h4L19 9l-4-4L4 16v4Z" /><pat
 export const TrashIcon = () => <Icon><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" /></Icon>;
 export const LinkOutIcon = () => <Icon><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></Icon>;
 export const ArrowDownIcon = () => <Icon><path d="M12 4v15M6 13l6 6 6-6" /></Icon>;
+export const ShareIcon = () => <Icon><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" /><path d="M8 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-2" /></Icon>;
+export const BasketIcon = () => <Icon><path d="M3.5 10h17l-1.6 9a1.5 1.5 0 0 1-1.5 1.2H6.6A1.5 1.5 0 0 1 5.1 19L3.5 10Z" /><path d="m8 10 3-6M16 10l-3-6" /></Icon>;

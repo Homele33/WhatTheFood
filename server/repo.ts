@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { Ingredient, MatchResponse, Recipe, RecipeInput, RecipeSummary, Tag } from "../shared/types.ts";
+import type { Ingredient, MatchResponse, Recipe, RecipeInput, RecipeSummary, ShoppingItem, Tag } from "../shared/types.ts";
 import { searchText, tx } from "./db.ts";
 import { matchRecipes, type RecipeNeeds } from "./match.ts";
 
@@ -328,4 +328,55 @@ export function randomRecipeId(db: DatabaseSync, opts: { q?: string; tags?: stri
   }
   if (!ids.length) throw new NotFound("no_match");
   return ids[Math.floor(Math.random() * ids.length)];
+}
+
+// ---------- Shopping list ----------
+
+export function listShopping(db: DatabaseSync): ShoppingItem[] {
+  return (db
+    .prepare(`SELECT s.id, s.name, s.checked, s.recipe_id, r.title FROM shopping_items s
+              LEFT JOIN recipes r ON r.id = s.recipe_id ORDER BY s.checked, s.id`)
+    .all() as Row[]).map((r) => ({
+    id: Number(r.id),
+    name: r.name,
+    checked: !!r.checked,
+    recipeId: r.recipe_id === null ? null : Number(r.recipe_id),
+    recipeTitle: r.title ?? null,
+  }));
+}
+
+/** Add names to the list. One already there stays put (and is un-ticked if it was bought). */
+export function addShopping(db: DatabaseSync, names: string[], recipeId?: number | null) {
+  tx(db, () => {
+    const rid = recipeId && db.prepare("SELECT 1 FROM recipes WHERE id = ?").get(recipeId) ? recipeId : null;
+    const ins = db.prepare(`INSERT INTO shopping_items (name, recipe_id) VALUES (?, ?)
+                            ON CONFLICT(name) DO UPDATE SET checked = 0, recipe_id = coalesce(excluded.recipe_id, recipe_id)`);
+    for (const raw of names) {
+      const name = String(raw ?? "").trim().replace(/\s+/g, " ");
+      if (name) ins.run(name, rid);
+    }
+  });
+}
+
+/**
+ * Tick an item bought (or not). Buying something a recipe uses puts it in the pantry, so
+ * "What can I cook?" knows about it at once. Un-ticking leaves the pantry alone.
+ */
+export function setShoppingChecked(db: DatabaseSync, id: number, checked: boolean) {
+  tx(db, () => {
+    const item = db.prepare("SELECT name FROM shopping_items WHERE id = ?").get(id) as Row | undefined;
+    if (!item) throw new NotFound();
+    db.prepare("UPDATE shopping_items SET checked = ? WHERE id = ?").run(checked ? 1 : 0, id);
+    if (checked) {
+      db.prepare("INSERT OR IGNORE INTO pantry (ingredient_id) SELECT id FROM ingredients WHERE name = ?").run(normalize(item.name));
+    }
+  });
+}
+
+export function deleteShopping(db: DatabaseSync, id: number) {
+  if (db.prepare("DELETE FROM shopping_items WHERE id = ?").run(id).changes === 0) throw new NotFound();
+}
+
+export function clearBought(db: DatabaseSync) {
+  db.exec("DELETE FROM shopping_items WHERE checked = 1");
 }

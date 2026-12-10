@@ -4,6 +4,7 @@ export type Route =
   | { name: "recipes"; q: string; tags: string[] }
   | { name: "cook" }
   | { name: "ingredients" }
+  | { name: "list" }
   | { name: "recipe"; id: number }
   | { name: "edit"; id: number }
   | { name: "new" }
@@ -19,6 +20,7 @@ export function parseHash(hash: string): Route {
   if (parts[0] === "cook" && parts.length === 1) return { name: "cook" };
   if (parts[0] === "new" && parts.length === 1) return { name: "new" };
   if (parts[0] === "ingredients" && parts.length === 1) return { name: "ingredients" };
+  if (parts[0] === "list" && parts.length === 1) return { name: "list" };
   if (parts[0] === "recipe" && /^\d+$/.test(parts[1] ?? "")) {
     const id = Number(parts[1]);
     if (parts.length === 2) return { name: "recipe", id };
@@ -54,6 +56,7 @@ export const href = {
   },
   cook: () => "#/cook",
   ingredients: () => "#/ingredients",
+  list: () => "#/list",
   recipe: (id: number) => `#/recipe/${id}`,
   edit: (id: number) => `#/recipe/${id}/edit`,
   new: () => "#/new",

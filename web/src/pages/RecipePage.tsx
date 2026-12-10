@@ -4,7 +4,7 @@ import { api } from "../api.ts";
 import { go, href } from "../router.ts";
 import { errorText, useT } from "../i18n.tsx";
 import { ErrorNote, RecipeMeta } from "../components/bits.tsx";
-import { CheckIcon, LinkOutIcon, PencilIcon, TrashIcon } from "../components/icons.tsx";
+import { BasketIcon, CheckIcon, LinkOutIcon, PencilIcon, TrashIcon } from "../components/icons.tsx";
 
 /** Split instructions into steps, dropping any "1." / "2)" numbering the user typed. */
 export const toSteps = (text: string) =>
@@ -15,6 +15,7 @@ export function RecipePage({ id }: { id: number }) {
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [owned, setOwned] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
+  const [listed, setListed] = useState(false);
 
   useEffect(() => {
     api.recipe(id).then(setRecipe).catch((e) => setError(e.status === 404 ? t.recipe.gone : errorText(t, e)));
@@ -31,6 +32,15 @@ export function RecipePage({ id }: { id: number }) {
     try {
       await api.deleteRecipe(recipe.id);
       go(href.recipes());
+    } catch (e) {
+      setError(errorText(t, e));
+    }
+  }
+
+  async function addMissing(names: string[]) {
+    try {
+      await api.addToList(names, id);
+      setListed(true);
     } catch (e) {
       setError(errorText(t, e));
     }
@@ -69,7 +79,16 @@ export function RecipePage({ id }: { id: number }) {
         <section className="ingredients">
           <h2>{t.recipe.ingredients}</h2>
           {missing.length > 0 ? (
-            <p className="hint missing">{t.recipe.missing(missing.map((i) => i.name))}</p>
+            <p className="hint missing">
+              {t.recipe.missing(missing.map((i) => i.name))}{" "}
+              {listed ? (
+                <a className="linkish listed" href={href.list()}><CheckIcon />{t.recipe.onList}</a>
+              ) : (
+                <button type="button" className="linkish" onClick={() => addMissing(missing.map((i) => i.name))}>
+                  <BasketIcon />{t.recipe.addMissing}
+                </button>
+              )}
+            </p>
           ) : recipe.ingredients.length > 0 ? (
             <p className="hint all">{t.recipe.haveAll}</p>
           ) : null}

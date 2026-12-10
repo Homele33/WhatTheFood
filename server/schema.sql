@@ -48,4 +48,14 @@ CREATE TABLE IF NOT EXISTS pantry (
   ingredient_id  INTEGER PRIMARY KEY REFERENCES ingredients(id) ON DELETE CASCADE
 );
 
+-- The shopping list is kept by name, not ingredient id: it may hold things no recipe uses
+-- ("נייר טואלט"), and cleaning up unused ingredients must not take items off it.
+CREATE TABLE IF NOT EXISTS shopping_items (
+  id         INTEGER PRIMARY KEY,
+  name       TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  checked    INTEGER NOT NULL DEFAULT 0,
+  recipe_id  INTEGER REFERENCES recipes(id) ON DELETE SET NULL,
+  added_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 -- The search index (recipes_fts) is created and migrated in db.ts.

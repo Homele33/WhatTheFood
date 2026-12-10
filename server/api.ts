@@ -80,6 +80,32 @@ export function createApi(db: DatabaseSync) {
     return c.json(repo.getPantry(db));
   });
 
+  api.get("/list", (c) => c.json(repo.listShopping(db)));
+
+  api.post("/list", async (c) => {
+    const body = await c.req.json<{ names?: unknown; recipeId?: unknown }>();
+    if (!Array.isArray(body.names)) throw new repo.BadInput("bad_list");
+    repo.addShopping(db, body.names.map(String), Number.isInteger(body.recipeId) ? Number(body.recipeId) : null);
+    return c.json(repo.listShopping(db));
+  });
+
+  api.patch("/list/:id", async (c) => {
+    const body = await c.req.json<{ checked?: unknown }>();
+    repo.setShoppingChecked(db, idParam(c.req.param("id")), body.checked === true);
+    return c.json(repo.listShopping(db));
+  });
+
+  api.delete("/list/:id", (c) => {
+    repo.deleteShopping(db, idParam(c.req.param("id")));
+    return c.json(repo.listShopping(db));
+  });
+
+  api.delete("/list", (c) => {
+    if (c.req.query("checked") !== "1") throw new repo.BadInput("bad_list");
+    repo.clearBought(db);
+    return c.json(repo.listShopping(db));
+  });
+
   api.get("/match", (c) => {
     const n = Number(c.req.query("maxMissing") ?? 2);
     return c.json(repo.match(db, Number.isFinite(n) ? Math.min(Math.max(Math.floor(n), 0), 20) : 2));

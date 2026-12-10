@@ -4,7 +4,7 @@ import { api, ApiError } from "../api.ts";
 import { autoDir, errorText, useT } from "../i18n.tsx";
 import { go, href } from "../router.ts";
 import { CoverageDots, ErrorNote, RecipeMeta, useRoll } from "../components/bits.tsx";
-import { ArrowDownIcon, CheckIcon, CopyIcon, DiceIcon } from "../components/icons.tsx";
+import { ArrowDownIcon, BasketIcon, CheckIcon, CopyIcon, DiceIcon } from "../components/icons.tsx";
 
 const MAX_MISSING_KEY = "wtf.maxMissing";
 
@@ -195,6 +195,15 @@ export function CookPage() {
 function MatchCard({ m }: { m: MatchResult }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
+  const [listed, setListed] = useState(false);
+  async function addToList() {
+    try {
+      await api.addToList(m.missing, m.recipe.id);
+      setListed(true);
+    } catch {
+      // The list page shows errors; here the button just stays as it was.
+    }
+  }
   async function copy() {
     await navigator.clipboard?.writeText(m.missing.join("\n"));
     setCopied(true);
@@ -210,6 +219,11 @@ function MatchCard({ m }: { m: MatchResult }) {
         <div className="buy">
           <span className="buy-label">{t.cook.buy}</span>
           {m.missing.map((name) => <span key={name} className="chip need" dir="auto">{name}</span>)}
+          {listed ? (
+            <a className="linkish listed" href={href.list()}><CheckIcon />{t.cook.onList}</a>
+          ) : (
+            <button type="button" className="linkish" onClick={addToList}><BasketIcon />{t.cook.addToList}</button>
+          )}
           {navigator.clipboard && (
             <button type="button" className="linkish" onClick={copy}>{copied ? <CheckIcon /> : <CopyIcon />}{copied ? t.cook.copied : t.cook.copyList}</button>
           )}

@@ -9,7 +9,10 @@ const en = {
   switchLang: "he" as Lang,
   switchLabel: "החלפה לעברית",
 
-  nav: { label: "Main", recipes: "Recipes", cook: "What can I cook?", new: "New recipe", home: "WhatTheFood, all recipes" },
+  nav: {
+    label: "Main", recipes: "Recipes", cook: "What can I cook?", list: "List", new: "New recipe", home: "WhatTheFood, all recipes",
+    listCount: (n: number) => `${n} to buy`,
+  },
   notFound: { title: "Nothing here", body: "That page doesn't exist.", link: "Go to your recipes" },
 
   time: (min: number) => {
@@ -60,6 +63,8 @@ const en = {
     buy: "Buy",
     copyList: "Copy list",
     copied: "Copied",
+    addToList: "Add to list",
+    onList: "On the list",
     coverage: (have: number, req: number) => `You have ${have} of ${req} ingredients`,
   },
 
@@ -84,6 +89,24 @@ const en = {
     clash: (name: string) => `There's already an ingredient called “${name}”. Merge into it?`,
     mergeInto: "Merge",
   },
+
+  shop: {
+    title: "Shopping list",
+    hint: "Tick things off as you buy them: anything a recipe uses goes straight into What can I cook?",
+    addLabel: "Add to the list",
+    addPh: "Add something…",
+    add: "Add",
+    empty: "Nothing to buy.",
+    emptyMore: "Add what's missing from ",
+    emptyLink: "What can I cook?",
+    forRecipe: (title: string) => `for ${title}`,
+    remove: (name: string) => `Remove ${name}`,
+    bought: "Bought",
+    clearBought: "Clear bought",
+    share: "Share list",
+    copied: "Copied",
+    shareTitle: "Shopping list",
+  },
   recipe: {
     gone: "This recipe doesn't exist anymore.",
     back: "Back to recipes",
@@ -97,6 +120,8 @@ const en = {
     ingredients: "Ingredients",
     missing: (names: string[]) => `You're missing ${names.length}: ${names.join(", ")}.`,
     haveAll: "You have everything you need.",
+    addMissing: "Add to shopping list",
+    onList: "On the shopping list",
     have: "You have this",
     need: "You need this",
     optionalMark: "Optional",
@@ -158,6 +183,7 @@ const en = {
     bad_pantry: "Couldn't save your ingredients. Reload the page and try again.",
     no_match: "No recipe matches.",
     merge_needs_two: "Pick at least two ingredients to merge.",
+    bad_list: "Couldn't update the shopping list. Reload the page and try again.",
     network: "Can't reach the WhatTheFood server. Check that it's running.",
   } as Record<string, string>,
 };
@@ -170,7 +196,10 @@ const he: Dict = {
   switchLang: "en",
   switchLabel: "Switch to English",
 
-  nav: { label: "ניווט ראשי", recipes: "מתכונים", cook: "מה אפשר לבשל?", new: "מתכון חדש", home: "WhatTheFood, כל המתכונים" },
+  nav: {
+    label: "ניווט ראשי", recipes: "מתכונים", cook: "מה אפשר לבשל?", list: "לקנות", new: "מתכון חדש", home: "WhatTheFood, כל המתכונים",
+    listCount: (n: number) => (n === 1 ? "דבר אחד לקנות" : `${n} דברים לקנות`),
+  },
   notFound: { title: "אין כאן כלום", body: "הדף הזה לא קיים.", link: "חזרה למתכונים" },
 
   time: (min: number) => {
@@ -222,6 +251,8 @@ const he: Dict = {
     buy: "לקנות",
     copyList: "העתקת הרשימה",
     copied: "הועתק",
+    addToList: "הוספה לרשימה",
+    onList: "ברשימה",
     coverage: (have: number, req: number) => `יש לכם ${have} מתוך ${req} מצרכים`,
   },
 
@@ -246,6 +277,24 @@ const he: Dict = {
     clash: (name: string) => `כבר יש מצרך בשם ״${name}״. למזג לתוכו?`,
     mergeInto: "מיזוג",
   },
+
+  shop: {
+    title: "לקנות בשוק",
+    hint: "סמנו מה שקניתם: כל מצרך של מתכון נכנס ישר ל״מה אפשר לבשל?״.",
+    addLabel: "הוספה לרשימה",
+    addPh: "להוסיף משהו…",
+    add: "הוספה",
+    empty: "אין מה לקנות.",
+    emptyMore: "מוסיפים לכאן את מה שחסר בעמוד ",
+    emptyLink: "מה אפשר לבשל?",
+    forRecipe: (title: string) => `בשביל ${title}`,
+    remove: (name: string) => `הסרת ${name}`,
+    bought: "נקנה",
+    clearBought: "ניקוי מה שנקנה",
+    share: "שיתוף הרשימה",
+    copied: "הועתק",
+    shareTitle: "רשימת קניות",
+  },
   recipe: {
     gone: "המתכון הזה כבר לא קיים.",
     back: "חזרה למתכונים",
@@ -260,6 +309,8 @@ const he: Dict = {
     missing: (names: string[]) =>
       names.length === 1 ? `חסר לכם: ${names[0]}.` : `חסרים לכם ${names.length}: ${names.join(", ")}.`,
     haveAll: "יש לכם את כל מה שצריך.",
+    addMissing: "הוספה לרשימת הקניות",
+    onList: "ברשימת הקניות",
     have: "יש לכם",
     need: "חסר",
     optionalMark: "רשות",
@@ -321,6 +372,7 @@ const he: Dict = {
     bad_pantry: "לא הצלחנו לשמור את המצרכים. רעננו את הדף ונסו שוב.",
     no_match: "אין מתכון מתאים.",
     merge_needs_two: "צריך לבחור לפחות שני מצרכים למיזוג.",
+    bad_list: "לא הצלחנו לעדכן את רשימת הקניות. רעננו את הדף ונסו שוב.",
     network: "אין חיבור לשרת של WhatTheFood. בדקו שהוא רץ.",
   },
 };

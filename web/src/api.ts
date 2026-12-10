@@ -1,4 +1,4 @@
-import type { Ingredient, MatchResponse, Recipe, RecipeInput, RecipeSummary, Tag } from "../../shared/types.ts";
+import type { Ingredient, MatchResponse, Recipe, RecipeInput, RecipeSummary, ShoppingItem, Tag } from "../../shared/types.ts";
 
 async function req<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
   const res = await fetch(`/api${path}`, {
@@ -30,6 +30,14 @@ const qs = (params: Record<string, string | undefined>) => {
   return s ? `?${s}` : "";
 };
 
+/** Fired with the new list after every shopping-list call, so the nav count stays current. */
+export const LIST_EVENT = "wtf:list";
+const listed = (p: Promise<ShoppingItem[]>) =>
+  p.then((items) => {
+    dispatchEvent(new CustomEvent<ShoppingItem[]>(LIST_EVENT, { detail: items }));
+    return items;
+  });
+
 export const api = {
   recipes: (q?: string, tags: string[] = []) => req<RecipeSummary[]>(`/recipes${qs({ q, tags: tags.join(",") })}`),
   random: (opts: { q?: string; tags?: string[]; cookable?: boolean }) =>
@@ -46,4 +54,9 @@ export const api = {
   pantry: () => req<number[]>("/pantry"),
   setPantry: (ids: number[]) => req<number[]>("/pantry", { method: "PUT", json: ids }),
   match: (maxMissing: number) => req<MatchResponse>(`/match?maxMissing=${maxMissing}`),
+  list: () => listed(req<ShoppingItem[]>("/list")),
+  addToList: (names: string[], recipeId?: number) => listed(req<ShoppingItem[]>("/list", { method: "POST", json: { names, recipeId } })),
+  checkItem: (id: number, checked: boolean) => listed(req<ShoppingItem[]>(`/list/${id}`, { method: "PATCH", json: { checked } })),
+  removeItem: (id: number) => listed(req<ShoppingItem[]>(`/list/${id}`, { method: "DELETE" })),
+  clearBought: () => listed(req<ShoppingItem[]>("/list?checked=1", { method: "DELETE" })),
 };

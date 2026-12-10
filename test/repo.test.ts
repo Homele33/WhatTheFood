@@ -109,3 +109,30 @@ test("merging moves a recipe that only had the duplicate", () => {
   assert.deepEqual(repo.getRecipe(db, id).ingredients.map((i) => i.name), ["ביצים"]);
   assert.throws(() => repo.mergeIngredients(db, [idOf(db, "ביצים")], idOf(db, "ביצים")), repo.BadInput);
 });
+
+test("shopping list: add, buy into the pantry, clear", () => {
+  const db = seeded();
+  const shakshuka = repo.listRecipes(db, { q: "שקשוקה" })[0].id;
+  repo.addShopping(db, ["פלפל אדום", " נייר   טואלט ", "פלפל אדום"], shakshuka);
+  let list = repo.listShopping(db);
+  assert.deepEqual(list.map((i) => i.name), ["פלפל אדום", "נייר טואלט"]);
+  assert.equal(list[0].recipeTitle, "שקשוקה");
+
+  repo.setShoppingChecked(db, list[0].id, true);
+  repo.setShoppingChecked(db, list[1].id, true); // not an ingredient: nothing to add
+  assert.deepEqual(repo.getPantry(db), [idOf(db, "פלפל אדום")]);
+  list = repo.listShopping(db);
+  assert.ok(list.every((i) => i.checked));
+
+  // Adding a bought item again puts it back on the list.
+  repo.addShopping(db, ["נייר טואלט"]);
+  assert.equal(repo.listShopping(db).find((i) => i.name === "נייר טואלט")!.checked, false);
+
+  repo.clearBought(db);
+  assert.deepEqual(repo.listShopping(db).map((i) => i.name), ["נייר טואלט"]);
+
+  // Deleting the recipe keeps the item, without the link.
+  repo.addShopping(db, ["פטה"], shakshuka);
+  repo.deleteRecipe(db, shakshuka);
+  assert.equal(repo.listShopping(db).find((i) => i.name === "פטה")!.recipeId, null);
+});

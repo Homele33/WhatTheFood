@@ -6,12 +6,16 @@ import { CookPage } from "./pages/CookPage.tsx";
 import { RecipePage } from "./pages/RecipePage.tsx";
 import { EditorPage } from "./pages/EditorPage.tsx";
 import { IngredientsPage } from "./pages/IngredientsPage.tsx";
+import { ListPage } from "./pages/ListPage.tsx";
+import { useShoppingList } from "./useShoppingList.ts";
 import { PlusIcon } from "./components/icons.tsx";
 
 export function App() {
   const route = useRoute();
   const { t, setLang } = useI18n();
-  const section = route.name === "cook" || route.name === "ingredients" ? "cook" : route.name === "new" ? "new" : "recipes";
+  const section = route.name === "cook" || route.name === "ingredients" ? "cook" : route.name === "new" || route.name === "list" ? route.name : "recipes";
+  const [list] = useShoppingList();
+  const toBuy = list?.filter((i) => !i.checked).length ?? 0;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -26,7 +30,11 @@ export function App() {
         <nav className="mainnav" aria-label={t.nav.label}>
           <a href={href.recipes()} aria-current={section === "recipes" ? "page" : undefined}>{t.nav.recipes}</a>
           <a href={href.cook()} aria-current={section === "cook" ? "page" : undefined}>{t.nav.cook}</a>
-          <a className="nav-new" href={href.new()} aria-current={section === "new" ? "page" : undefined}><PlusIcon />{t.nav.new}</a>
+          <a href={href.list()} aria-current={section === "list" ? "page" : undefined}>
+            {t.nav.list}
+            {toBuy > 0 && <b key={toBuy} className="nav-count" aria-label={t.nav.listCount(toBuy)}>{toBuy}</b>}
+          </a>
+          <a className="nav-new" href={href.new()} aria-current={section === "new" ? "page" : undefined}><PlusIcon /><span className="nav-new-label">{t.nav.new}</span></a>
         </nav>
         <button
           type="button"
@@ -42,6 +50,7 @@ export function App() {
         {route.name === "recipes" && <RecipesPage initialQ={route.q} initialTags={route.tags} />}
         {route.name === "cook" && <CookPage />}
         {route.name === "ingredients" && <IngredientsPage />}
+        {route.name === "list" && <ListPage />}
         {route.name === "recipe" && <RecipePage key={route.id} id={route.id} />}
         {route.name === "edit" && <EditorPage key={`e${route.id}`} id={route.id} />}
         {route.name === "new" && <EditorPage key="new" />}

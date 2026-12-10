@@ -59,3 +59,12 @@ export interface MatchResponse {
   cookNow: MatchResult[];
   almost: MatchResult[];
 }
+
+export interface ShoppingItem {
+  id: number;
+  name: string;
+  checked: boolean;
+  /** The recipe it was added for, if any (null once that recipe is deleted). */
+  recipeId: number | null;
+  recipeTitle: string | null;
+}
