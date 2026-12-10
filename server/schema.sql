@@ -67,3 +67,49 @@ CREATE TABLE IF NOT EXISTS shopping_items (
 );
 
 -- The search index (recipes_fts) is created and migrated in db.ts.
+
+-- ---------- People and quests ----------
+-- The household's people. Each device picks who it is (kept in the browser) and sends it as the
+-- x-wtf-person header. Recipes, the pantry and the shopping list stay shared; XP and quests are per person.
+CREATE TABLE IF NOT EXISTS people (
+  id          INTEGER PRIMARY KEY,
+  name        TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- What each person did, for quest steps and streaks. day is the household's local date (YYYY-MM-DD).
+CREATE TABLE IF NOT EXISTS activity (
+  id         INTEGER PRIMARY KEY,
+  person_id  INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  kind       TEXT NOT NULL CHECK (kind IN ('cook', 'photo', 'pantry')),
+  recipe_id  INTEGER REFERENCES recipes(id) ON DELETE SET NULL,
+  scale      REAL NOT NULL DEFAULT 1,
+  day        TEXT NOT NULL,
+  at         TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_activity_person_day ON activity(person_id, day);
+
+-- A person's quests for one day, planned the first time they open it.
+CREATE TABLE IF NOT EXISTS quests (
+  id         INTEGER PRIMARY KEY,
+  person_id  INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  day        TEXT NOT NULL,
+  kind       TEXT NOT NULL,
+  recipe_id  INTEGER REFERENCES recipes(id) ON DELETE CASCADE,
+  missing    TEXT NOT NULL DEFAULT '[]',
+  xp         INTEGER NOT NULL,
+  done_at    TEXT,
+  UNIQUE (person_id, day, kind)
+);
+
+-- Every XP award. A finished quest pays once (quest_id is unique); cooking anything pays a little too.
+CREATE TABLE IF NOT EXISTS xp_log (
+  id         INTEGER PRIMARY KEY,
+  person_id  INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  amount     INTEGER NOT NULL,
+  reason     TEXT NOT NULL,
+  quest_id   INTEGER UNIQUE REFERENCES quests(id) ON DELETE SET NULL,
+  day        TEXT NOT NULL,
+  at         TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_xp_person ON xp_log(person_id);

@@ -26,6 +26,7 @@ export function RecipePage({ id, initialScale = 1 }: { id: number; initialScale?
   const [owned, setOwned] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
   const [listed, setListed] = useState(false);
+  const [cooked, setCooked] = useState(false);
 
   useEffect(() => {
     api.recipe(id).then(setRecipe).catch((e) => setError(e.status === 404 ? t.recipe.gone : errorText(t, e)));
@@ -42,6 +43,15 @@ export function RecipePage({ id, initialScale = 1 }: { id: number; initialScale?
     try {
       await api.deleteRecipe(recipe.id);
       go(href.recipes());
+    } catch (e) {
+      setError(errorText(t, e));
+    }
+  }
+
+  async function logCooked() {
+    try {
+      await api.cooked(id, scale);
+      setCooked(true);
     } catch (e) {
       setError(errorText(t, e));
     }
@@ -96,6 +106,9 @@ export function RecipePage({ id, initialScale = 1 }: { id: number; initialScale?
           {steps.length > 0 && (
             <a className="btn btn-primary btn-cook" href={href.cookMode(recipe.id, scale)}><PotIcon />{t.recipe.startCooking}</a>
           )}
+          <button type="button" className="btn" disabled={cooked} onClick={logCooked}>
+            <CheckIcon />{cooked ? t.recipe.cookedLogged : t.recipe.cookedIt}
+          </button>
           <a className="btn" href={href.edit(recipe.id)}><PencilIcon />{t.recipe.edit}</a>
           <button type="button" className="btn btn-quiet" onClick={remove}><TrashIcon />{t.recipe.delete}</button>
           {recipe.sourceUrl && <a className="linkish" href={recipe.sourceUrl} target="_blank" rel="noreferrer">{t.recipe.source}<LinkOutIcon /></a>}

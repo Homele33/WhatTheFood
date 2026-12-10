@@ -3,6 +3,7 @@ import { bodyLimit } from "hono/body-limit";
 import type { DatabaseSync } from "node:sqlite";
 import type { RecipeInput } from "../shared/types.ts";
 import * as repo from "./repo.ts";
+import * as people from "./people.ts";
 
 const tagList = (s?: string) => (s ? s.split(",").map((t) => t.trim()).filter(Boolean) : []);
 
@@ -14,6 +15,14 @@ function idParam(raw: string): number {
 
 export function createApi(db: DatabaseSync) {
   const api = new Hono();
+
+  /** Who this device is (the x-wtf-person header), or null. Shared data works without one. */
+  const who = (c: { req: { header: (name: string) => string | undefined } }) => people.personFromHeader(db, c.req.header("x-wtf-person"));
+  const needWho = (c: Parameters<typeof who>[0]) => {
+    const id = who(c);
+    if (id === null) throw new repo.NotFound("no_person");
+    return id;
+  };
 
   api.onError((err, c) => {
     if (err instanceof repo.AppError) {
@@ -71,6 +80,8 @@ export function createApi(db: DatabaseSync) {
     async (c) => {
       const id = idParam(c.req.param("id"));
       repo.setPhoto(db, id, new Uint8Array(await c.req.arrayBuffer()));
+      const p = who(c);
+      if (p !== null) people.notePhoto(db, p, id);
       return c.json(repo.getRecipe(db, id));
     },
   );
@@ -104,6 +115,8 @@ export function createApi(db: DatabaseSync) {
     const ids = await c.req.json<unknown>();
     if (!Array.isArray(ids)) throw new repo.BadInput("bad_pantry");
     repo.setPantry(db, ids.map(Number));
+    const p = who(c);
+    if (p !== null) people.notePantry(db, p);
     return c.json(repo.getPantry(db));
   });
 
@@ -119,6 +132,9 @@ export function createApi(db: DatabaseSync) {
   api.patch("/list/:id", async (c) => {
     const body = await c.req.json<{ checked?: unknown }>();
     repo.setShoppingChecked(db, idParam(c.req.param("id")), body.checked === true);
+    // Buying something changes what's in the kitchen.
+    const p = who(c);
+    if (p !== null && body.checked === true) people.notePantry(db, p);
     return c.json(repo.listShopping(db));
   });
 
@@ -136,6 +152,34 @@ export function createApi(db: DatabaseSync) {
   api.get("/match", (c) => {
     const n = Number(c.req.query("maxMissing") ?? 2);
     return c.json(repo.match(db, Number.isFinite(n) ? Math.min(Math.max(Math.floor(n), 0), 20) : 2));
+  });
+
+  // ---------- People and quests ----------
+
+  api.get("/people", (c) => c.json(people.listPeople(db)));
+
+  api.post("/people", async (c) => {
+    const body = await c.req.json<{ name?: unknown }>();
+    return c.json(people.addPerson(db, body.name), 201);
+  });
+
+  api.patch("/people/:id", async (c) => {
+    const body = await c.req.json<{ name?: unknown }>();
+    return c.json(people.renamePerson(db, idParam(c.req.param("id")), body.name));
+  });
+
+  api.delete("/people/:id", (c) => {
+    people.deletePerson(db, idParam(c.req.param("id")));
+    return c.body(null, 204);
+  });
+
+  api.get("/today", (c) => c.json(people.today(db, needWho(c))));
+
+  api.post("/cooked", async (c) => {
+    const body = await c.req.json<{ recipeId?: unknown; scale?: unknown }>();
+    if (!Number.isInteger(body.recipeId)) throw new repo.BadInput("bad_cook");
+    people.noteCook(db, needWho(c), Number(body.recipeId), Number(body.scale ?? 1));
+    return c.body(null, 204);
   });
 
   return api;

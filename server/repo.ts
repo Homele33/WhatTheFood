@@ -295,7 +295,7 @@ export function setPantry(db: DatabaseSync, ids: number[]) {
   });
 }
 
-function loadNeeds(db: DatabaseSync): RecipeNeeds[] {
+export function loadNeeds(db: DatabaseSync): RecipeNeeds[] {
   const byRecipe = new Map<number, RecipeNeeds>();
   for (const { id } of db.prepare("SELECT id FROM recipes").all() as Row[]) {
     byRecipe.set(Number(id), { recipeId: Number(id), required: [] });
@@ -308,7 +308,7 @@ function loadNeeds(db: DatabaseSync): RecipeNeeds[] {
   return [...byRecipe.values()];
 }
 
-function ownedSet(db: DatabaseSync): Set<number> {
+export function ownedSet(db: DatabaseSync): Set<number> {
   return new Set(
     (db.prepare("SELECT ingredient_id AS id FROM pantry UNION SELECT id FROM ingredients WHERE is_staple = 1").all() as Row[]).map((r) => Number(r.id)),
   );

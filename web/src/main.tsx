@@ -6,13 +6,16 @@ import "./styles.css";
 import { App } from "./App.tsx";
 import { LangProvider } from "./i18n.tsx";
 import { TimersProvider } from "./timers.tsx";
+import { PersonProvider } from "./progress.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <LangProvider>
-      <TimersProvider>
-        <App />
-      </TimersProvider>
+      <PersonProvider>
+        <TimersProvider>
+          <App />
+        </TimersProvider>
+      </PersonProvider>
     </LangProvider>
   </StrictMode>,
 );

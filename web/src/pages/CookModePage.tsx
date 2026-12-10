@@ -9,6 +9,7 @@ import { ErrorNote } from "../components/bits.tsx";
 import { StepText } from "../components/StepText.tsx";
 import { ArrowNextIcon, CheckIcon, ListIcon, XIcon } from "../components/icons.tsx";
 import { toSteps } from "./RecipePage.tsx";
+import { usePerson } from "../progress.tsx";
 
 const stepKey = (id: number) => `wtf.cook.${id}`;
 
@@ -22,6 +23,8 @@ export function CookModePage({ id, scale }: { id: number; scale: number }) {
   const sheet = useRef<HTMLDialogElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const wake = useWakeLock();
+  const { today } = usePerson();
+  const logged = useRef(false);
 
   useEffect(() => {
     api.recipe(id).then(setRecipe).catch((e) => setError(errorText(t, e)));
@@ -60,6 +63,13 @@ export function CookModePage({ id, scale }: { id: number; scale: number }) {
     setStep(step + ((dx < 0) !== rtl ? 1 : -1));
   }
 
+  // Reaching the end counts as cooking it (once per visit), for quests and XP.
+  useEffect(() => {
+    if (!recipe || step < last || last === 0 || logged.current) return;
+    logged.current = true;
+    api.cooked(id, scale).catch(() => (logged.current = false));
+  }, [recipe, step, last]);
+
   const exit = href.recipe(id, scale);
   if (error) return <section className="page"><ErrorNote error={error} /><p><a href={exit}>{t.cookMode.exit}</a></p></section>;
   if (!recipe) return <section className="cookmode" aria-busy="true" />;
@@ -97,6 +107,7 @@ export function CookModePage({ id, scale }: { id: number; scale: number }) {
       ) : (
         <article className="cookmode-step cookmode-done" key="done" aria-live="polite">
           <p className="cookmode-text">{last ? t.cookMode.done : t.recipe.noSteps}</p>
+          {last > 0 && today && <p className="hint" dir="auto">{t.cookMode.logged(today.person.name)}</p>}
           <a className="btn btn-primary" href={exit}>{t.cookMode.backToRecipe}</a>
         </article>
       )}

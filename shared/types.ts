@@ -71,3 +71,52 @@ export interface ShoppingItem {
   recipeId: number | null;
   recipeTitle: string | null;
 }
+
+// ---------- People and quests ----------
+
+export interface Person {
+  id: number;
+  name: string;
+}
+
+export interface PersonSummary extends Person {
+  level: number;
+  xp: number;
+}
+
+export interface Progress {
+  xp: number;
+  level: number;
+  /** XP earned inside the current level, and what the level needs in all. */
+  levelXp: number;
+  levelNeed: number;
+  /** Days in a row (ending today or yesterday) with something cooked or a quest done. */
+  streak: number;
+}
+
+export type QuestKind = "cook" | "kitchen" | "almost" | "explore" | "photo" | "host";
+
+export type StepKey = "updateKitchen" | "haveAll" | "gather" | "listIt" | "buyIt" | "cookIt" | "cookDouble" | "addPhoto";
+
+export interface QuestStep {
+  key: StepKey;
+  done: boolean;
+  /** Ingredient names the step is about (what to gather, list or buy). */
+  names: string[];
+}
+
+export interface Quest {
+  id: number;
+  kind: QuestKind;
+  xp: number;
+  done: boolean;
+  recipe: { id: number; title: string; servings: number | null; hasPhoto: boolean } | null;
+  steps: QuestStep[];
+}
+
+export interface TodayResponse {
+  person: Person;
+  day: string;
+  progress: Progress;
+  quests: Quest[];
+}

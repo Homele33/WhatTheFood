@@ -54,3 +54,8 @@ export const ArrowNextIcon = ({ className = "" }: { className?: string }) => (
   <Icon className={`ico ico-next ${className}`}><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
 );
 export const CameraIcon = () => <Icon><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2.5h6L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-9Z" /><circle cx="12" cy="13" r="3.5" /></Icon>;
+export const CompassIcon = () => <Icon><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5Z" /></Icon>;
+export const UsersIcon = () => <Icon><circle cx="9" cy="8" r="3.5" /><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 3 3 6" /></Icon>;
+export const ShelfIcon = () => <Icon><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 11h16M8 7h2M8 15h2" /></Icon>;
+export const FlameIcon = () => <Icon><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1.5 1 2 2 2 3 1-2 1-4 1-7Z" /></Icon>;
+export const BackIcon = () => <Icon className="ico ico-next flip-back"><path d="M5 12h14M13 6l6 6-6 6" /></Icon>;

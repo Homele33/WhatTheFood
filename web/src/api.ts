@@ -1,9 +1,28 @@
-import type { Ingredient, MatchResponse, Recipe, RecipeInput, RecipeSummary, ShoppingItem, Tag } from "../../shared/types.ts";
+import type {
+  Ingredient, MatchResponse, Person, PersonSummary, Recipe, RecipeInput, RecipeSummary, ShoppingItem, Tag, TodayResponse,
+} from "../../shared/types.ts";
+
+/** Who this device is. Sent with every request, so what you do counts for you. */
+let personId: number | null = null;
+export const setPersonHeader = (id: number | null) => {
+  personId = id;
+};
+
+/** Fired after anything that can move a quest along, so progress is fetched again. */
+export const PROGRESS_EVENT = "wtf:progress";
+const progressed = <T>(p: Promise<T>) =>
+  p.then((v) => {
+    dispatchEvent(new Event(PROGRESS_EVENT));
+    return v;
+  });
 
 async function req<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
   const res = await fetch(`/api${path}`, {
     ...init,
-    headers: init?.json !== undefined ? { "content-type": "application/json" } : init?.headers,
+    headers: {
+      ...(init?.json !== undefined ? { "content-type": "application/json" } : (init?.headers as Record<string, string>)),
+      ...(personId !== null ? { "x-wtf-person": String(personId) } : {}),
+    },
     body: init?.json !== undefined ? JSON.stringify(init.json) : init?.body,
   });
   if (!res.ok) {
@@ -47,7 +66,7 @@ export const api = {
   updateRecipe: (id: number, r: RecipeInput) => req<Recipe>(`/recipes/${id}`, { method: "PUT", json: r }),
   deleteRecipe: (id: number) => req<void>(`/recipes/${id}`, { method: "DELETE" }),
   putPhoto: (id: number, photo: Blob) =>
-    req<Recipe>(`/recipes/${id}/photo`, { method: "PUT", body: photo, headers: { "content-type": photo.type || "image/jpeg" } }),
+    progressed(req<Recipe>(`/recipes/${id}/photo`, { method: "PUT", body: photo, headers: { "content-type": photo.type || "image/jpeg" } })),
   deletePhoto: (id: number) => req<Recipe>(`/recipes/${id}/photo`, { method: "DELETE" }),
   ingredients: () => req<Ingredient[]>("/ingredients"),
   updateIngredient: (id: number, patch: { name?: string; isStaple?: boolean }) =>
@@ -55,11 +74,17 @@ export const api = {
   mergeIngredients: (from: number[], into: number) => req<Ingredient[]>("/ingredients/merge", { method: "POST", json: { from, into } }),
   tags: () => req<Tag[]>("/tags"),
   pantry: () => req<number[]>("/pantry"),
-  setPantry: (ids: number[]) => req<number[]>("/pantry", { method: "PUT", json: ids }),
+  setPantry: (ids: number[]) => progressed(req<number[]>("/pantry", { method: "PUT", json: ids })),
   match: (maxMissing: number) => req<MatchResponse>(`/match?maxMissing=${maxMissing}`),
   list: () => listed(req<ShoppingItem[]>("/list")),
-  addToList: (names: string[], recipeId?: number) => listed(req<ShoppingItem[]>("/list", { method: "POST", json: { names, recipeId } })),
-  checkItem: (id: number, checked: boolean) => listed(req<ShoppingItem[]>(`/list/${id}`, { method: "PATCH", json: { checked } })),
+  addToList: (names: string[], recipeId?: number) => progressed(listed(req<ShoppingItem[]>("/list", { method: "POST", json: { names, recipeId } }))),
+  checkItem: (id: number, checked: boolean) => progressed(listed(req<ShoppingItem[]>(`/list/${id}`, { method: "PATCH", json: { checked } }))),
   removeItem: (id: number) => listed(req<ShoppingItem[]>(`/list/${id}`, { method: "DELETE" })),
   clearBought: () => listed(req<ShoppingItem[]>("/list?checked=1", { method: "DELETE" })),
+  people: () => req<PersonSummary[]>("/people"),
+  addPerson: (name: string) => req<Person>("/people", { method: "POST", json: { name } }),
+  renamePerson: (id: number, name: string) => req<Person>(`/people/${id}`, { method: "PATCH", json: { name } }),
+  deletePerson: (id: number) => req<void>(`/people/${id}`, { method: "DELETE" }),
+  today: () => req<TodayResponse>("/today"),
+  cooked: (recipeId: number, scale: number) => progressed(req<void>("/cooked", { method: "POST", json: { recipeId, scale } })),
 };
