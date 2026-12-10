@@ -21,6 +21,43 @@ npm start         # http://localhost:5174, also reachable from your phone on the
 
 Set `WTF_PORT` to change the port and `WTF_DB` to use a different database file.
 
+On the phone, use the computer's name instead of its IP: `http://<hostname>.local:5174` (run `hostname` to see the name). This needs Avahi running on the computer, and keeps working when the router hands out a new IP.
+
+### Start it when the computer boots
+
+Run the built app as a systemd user service. Adjust `WorkingDirectory` if the project lives somewhere else; the `node` path is mise's shim, so it survives Node upgrades.
+
+```bash
+mkdir -p ~/.config/systemd/user && cat > ~/.config/systemd/user/whatthefood.service <<'EOF'
+[Unit]
+Description=WhatTheFood recipe app
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/Projects/WhatTheFood
+Environment=NODE_ENV=production
+Environment=WTF_PORT=5174
+ExecStart=%h/.local/share/mise/shims/node server/index.ts
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+EOF
+```
+
+```bash
+systemctl --user daemon-reload && systemctl --user enable --now whatthefood
+loginctl enable-linger   # start at boot, not only after you log in
+```
+
+The service serves `dist/`, so after changing the code:
+
+```bash
+npm run build && systemctl --user restart whatthefood
+```
+
+`systemctl --user status whatthefood` shows whether it's running and its recent output; `systemctl --user disable --now whatthefood` stops it starting at boot. While it runs it holds port 5174, so stop it before running `npm start` yourself (`npm run dev` uses other ports and is fine).
+
 ## Where the data lives
 
 Everything (recipes, their photos, the pantry, the shopping list, people and their quests) is in one SQLite file, `data/recipes.db`. To back up, copy that file.
