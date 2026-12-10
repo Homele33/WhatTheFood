@@ -1,5 +1,5 @@
-import { useState } from "react";
-import type { ShoppingItem } from "../../../shared/types.ts";
+import { useEffect, useState } from "react";
+import type { Ingredient, ShoppingItem } from "../../../shared/types.ts";
 import { api } from "../api.ts";
 import { autoDir, errorText, useT } from "../i18n.tsx";
 import { href } from "../router.ts";
@@ -14,7 +14,13 @@ export function ListPage() {
   const [draft, setDraft] = useState("");
   const [popId, setPopId] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const canNativeShare = "share" in navigator;
+
+  // Suggest the names recipes use: an item spelled the same way goes into the pantry when ticked.
+  useEffect(() => {
+    api.ingredients().then(setIngredients).catch(() => {});
+  }, []);
 
   async function run(call: () => Promise<unknown>) {
     try {
@@ -54,6 +60,8 @@ export function ListPage() {
   const toBuy = (items ?? []).filter((i) => !i.checked);
   const bought = (items ?? []).filter((i) => i.checked);
   const canShare = canNativeShare || !!navigator.clipboard;
+  const onList = new Set(toBuy.map((i) => i.name.toLowerCase()));
+  const suggestions = ingredients.filter((i) => !onList.has(i.name));
 
   const row = (i: ShoppingItem) => (
     <li key={i.id} className={i.checked ? "bought" : undefined}>
@@ -85,7 +93,18 @@ export function ListPage() {
 
       <form className="shop-add" onSubmit={add}>
         <label className="visually-hidden" htmlFor="shop-add">{t.shop.addLabel}</label>
-        <input id="shop-add" placeholder={t.shop.addPh} dir={autoDir(draft)} value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <input
+          id="shop-add"
+          list="shop-suggestions"
+          autoComplete="off"
+          placeholder={t.shop.addPh}
+          dir={autoDir(draft)}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        <datalist id="shop-suggestions">
+          {suggestions.map((i) => <option key={i.id} value={i.name} />)}
+        </datalist>
         <button type="submit" className="btn btn-primary"><PlusIcon />{t.shop.add}</button>
       </form>
 
